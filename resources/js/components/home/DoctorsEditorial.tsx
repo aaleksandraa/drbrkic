@@ -26,7 +26,7 @@ export default function DoctorsEditorial({ doctors }: { doctors: HomeDoctor[] })
                     </div>
                 </Reveal>
 
-                <Reveal className="mt-10 grid gap-4 sm:grid-cols-2 sm:gap-5 md:grid-cols-3">
+                <Reveal className="mt-10 grid gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-4">
                     {doctors.map((doctor) => (
                         <article
                             key={doctor.slug}

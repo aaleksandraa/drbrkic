@@ -52,7 +52,7 @@ export default function DoctorIndex({ doctors, departments, seo }: DoctorIndexPr
                 </div>
 
                 {filtered.length > 0 ? (
-                    <div className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3">
+                    <div className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-4">
                         {filtered.map((doctor) => (
                             <article
                                 key={doctor.slug}
