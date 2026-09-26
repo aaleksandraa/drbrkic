@@ -1,7 +1,7 @@
 export const TEAM_IMAGE = {
     width: 2145,
     height: 1280,
-    src: '/images/grupnaSlika/CijeliTim.jpg',
+    src: '/images/grupnaSlika/CijeliTim.webp',
 } as const;
 
 export type TeamMember = {

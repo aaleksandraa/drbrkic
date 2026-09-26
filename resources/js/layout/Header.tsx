@@ -78,7 +78,7 @@ export default function Header() {
             </a>
 
             <nav ref={navRef} aria-label="Glavna navigacija" className="mx-auto flex h-[68px] max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:h-[76px] lg:px-10">
-                <Link href="/" className="shrink-0" aria-label="ZU Dr Brkić – početna stranica">
+                <Link href="/" prefetch className="shrink-0" aria-label="ZU Dr Brkić – početna stranica">
                     <img
                         src="/images/logo-dr-brkic.png"
                         alt="ZU Dr Brkić – zdravstvena ustanova Doboj"
@@ -90,8 +90,8 @@ export default function Header() {
 
                 {/* Desktop navigation */}
                 <div className="hidden items-center xl:flex">
-                    <Link href="/" className={linkCls}>Početna</Link>
-                    <Link href="/o-nama" className={linkCls}>O nama</Link>
+                    <Link href="/" prefetch className={linkCls}>Početna</Link>
+                    <Link href="/o-nama" prefetch className={linkCls}>O nama</Link>
 
                     {(
                         [
@@ -118,6 +118,7 @@ export default function Header() {
                                         <Link
                                             key={item.href}
                                             href={item.href}
+                                            prefetch
                                             onClick={() => setOpen(null)}
                                             className="block border-l border-ink/10 px-4 py-2 text-[0.9rem] text-ink-soft transition-colors hover:border-teal-500 hover:bg-teal-50 hover:text-teal-800"
                                         >
@@ -129,10 +130,10 @@ export default function Header() {
                         </div>
                     ))}
 
-                    <Link href="/doktori" className={linkCls}>Doktori</Link>
-                    <Link href="/novosti" className={linkCls}>Novosti</Link>
-                    <Link href="/cjenovnik" className={linkCls}>Cjenovnik</Link>
-                    <Link href="/kontakt" className={linkCls}>Kontakt</Link>
+                    <Link href="/doktori" prefetch className={linkCls}>Doktori</Link>
+                    <Link href="/novosti" prefetch className={linkCls}>Novosti</Link>
+                    <Link href="/cjenovnik" prefetch className={linkCls}>Cjenovnik</Link>
+                    <Link href="/kontakt" prefetch className={linkCls}>Kontakt</Link>
                 </div>
 
                 <div className="hidden items-center gap-4 xl:flex">
@@ -144,6 +145,7 @@ export default function Header() {
                     </a>
                     <Link
                         href="/kontakt"
+                        prefetch
                         className="rounded-[3px] bg-teal-600 px-5 py-2.5 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-teal-700"
                     >
                         Zakažite pregled
@@ -199,7 +201,7 @@ export default function Header() {
                     <nav aria-label="Mobilna navigacija" className="flex min-h-full flex-col px-6 py-6">
                         <div className="flex-1 divide-y divide-ink/8">
                             {mainLinks.slice(0, 2).map((l) => (
-                                <Link key={l.href} href={l.href} onClick={() => setMobileOpen(false)} className="block py-4 font-display text-xl font-semibold">
+                                <Link key={l.href} href={l.href} prefetch onClick={() => setMobileOpen(false)} className="block py-4 font-display text-xl font-semibold">
                                     {l.label}
                                 </Link>
                             ))}
@@ -225,7 +227,7 @@ export default function Header() {
                                     {mobileGroup === key && (
                                         <div className="border-l border-teal-500/50 pb-4 pl-4">
                                             {items.map((item) => (
-                                                <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)} className="block py-2.5 text-[0.95rem] text-ink-soft">
+                                                <Link key={item.href} href={item.href} prefetch onClick={() => setMobileOpen(false)} className="block py-2.5 text-[0.95rem] text-ink-soft">
                                                     {item.label}
                                                 </Link>
                                             ))}
@@ -235,7 +237,7 @@ export default function Header() {
                             ))}
 
                             {mainLinks.slice(2).map((l) => (
-                                <Link key={l.href} href={l.href} onClick={() => setMobileOpen(false)} className="block py-4 font-display text-xl font-semibold">
+                                <Link key={l.href} href={l.href} prefetch onClick={() => setMobileOpen(false)} className="block py-4 font-display text-xl font-semibold">
                                     {l.label}
                                 </Link>
                             ))}
@@ -258,6 +260,7 @@ export default function Header() {
                             </a>
                             <Link
                                 href="/kontakt"
+                                prefetch
                                 onClick={() => setMobileOpen(false)}
                                 className="flex items-center justify-center rounded-[3px] bg-teal-600 px-5 py-3.5 font-semibold text-white"
                             >

@@ -39,13 +39,13 @@ class HandleInertiaRequests extends Middleware
                 'linkedin' => SiteSetting::val('linkedin', 'https://www.linkedin.com/company/dr-brkic'),
             ],
             'nav' => function () {
-                if (! Schema::hasTable('departments')) {
-                    return ['departments' => [], 'services' => []];
-                }
-
                 $cached = Cache::get('nav.items');
                 if (is_array($cached) && (($cached['departments'] ?? []) !== [] || ($cached['services'] ?? []) !== [])) {
                     return $cached;
+                }
+
+                if (! Schema::hasTable('departments')) {
+                    return ['departments' => [], 'services' => []];
                 }
 
                 $nav = [

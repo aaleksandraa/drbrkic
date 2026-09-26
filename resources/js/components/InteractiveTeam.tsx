@@ -1,5 +1,5 @@
 import { Link, router } from '@inertiajs/react';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { TEAM_IMAGE, teamMembers, type TeamMember } from '@/data/teamPhoto';
 import './interactive-team.css';
 
@@ -20,13 +20,6 @@ export default function InteractiveTeam() {
         () => [...teamMembers].sort((a, b) => (a.layer === b.layer ? 0 : a.layer === 'back' ? -1 : 1)),
         [],
     );
-
-    useEffect(() => {
-        teamMembers.forEach((member) => {
-            const image = new Image();
-            image.src = member.maskSrc;
-        });
-    }, []);
 
     const openProfile = (member: TeamMember) => {
         if (member.profileUrl) router.visit(member.profileUrl);

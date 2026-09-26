@@ -1,16 +1,15 @@
 export type ClinicCrop = 'fasada' | 'ulaz' | 'mreza' | 'krilo' | 'nebo' | 'detalj' | 'natpis';
 
-const FASADA_SRC = '/images/dr-brkic-doboj.png';
-
 const CROP_META: Record<
     ClinicCrop,
     { prefix?: string; widths?: number[]; src?: string; alt: string; width: number; height: number }
 > = {
     fasada: {
-        src: FASADA_SRC,
+        prefix: 'zu-dr-brkic-doboj',
+        widths: [480, 768, 1280, 1600],
         alt: 'Objekat ZU Dr Brkić u Doboju — specijalistička ordinacija i apoteka',
-        width: 1602,
-        height: 982,
+        width: 1600,
+        height: 981,
     },
     ulaz: {
         prefix: 'ulaz',
@@ -104,7 +103,7 @@ export default function ClinicImage({
                 height={446}
                 loading={priority ? 'eager' : 'lazy'}
                 fetchPriority={priority ? 'high' : undefined}
-                decoding={priority ? 'sync' : 'async'}
+                decoding="async"
                 className={className}
             />
         );
@@ -115,7 +114,7 @@ export default function ClinicImage({
     const resolvedAlt = decorative ? '' : (alt ?? meta.alt);
     const loading = priority ? 'eager' : 'lazy';
     const fetchPriority = priority ? 'high' : undefined;
-    const decoding = priority ? 'sync' : 'async';
+    const decoding = 'async';
 
     if (meta.src) {
         return (

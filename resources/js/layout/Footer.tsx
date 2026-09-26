@@ -50,7 +50,7 @@ export default function Footer() {
                         <ul className={linkRow}>
                             {quickLinks.map((l) => (
                                 <li key={l.href}>
-                                    <Link href={l.href} className="transition-colors hover:text-white">
+                                    <Link href={l.href} prefetch className="transition-colors hover:text-white">
                                         {l.label}
                                     </Link>
                                 </li>
@@ -63,7 +63,7 @@ export default function Footer() {
                         <ul className={linkRow}>
                             {nav.departments.map((d) => (
                                 <li key={d.slug}>
-                                    <Link href={`/odjeljenja/${d.slug}`} className="transition-colors hover:text-white">
+                                    <Link href={`/odjeljenja/${d.slug}`} prefetch className="transition-colors hover:text-white">
                                         {d.name}
                                     </Link>
                                 </li>

@@ -44,7 +44,7 @@ export default function PageHero({ label, title, intro, kicker, crumbs, children
                             height={685}
                             loading="eager"
                             fetchPriority="high"
-                            decoding="sync"
+                            decoding="async"
                             className={`absolute inset-0 -z-10 size-full object-cover ${position}`}
                         />
                     </picture>

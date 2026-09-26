@@ -31,7 +31,7 @@ export default function TopBar() {
                         {settings.address}, {settings.city}
                     </a>
                     <span aria-hidden="true" className="hidden h-3 w-px bg-white/15 lg:inline-block" />
-                    <Link href="/kontakt" className={`hidden md:inline ${itemCls}`}>
+                    <Link href="/kontakt" prefetch className={`hidden md:inline ${itemCls}`}>
                         {settings.hoursWeekdays}
                     </Link>
                     <span aria-hidden="true" className="hidden h-3 w-px bg-white/15 md:inline-block" />

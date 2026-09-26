@@ -47,7 +47,7 @@ class Seo
         }
 
         $files = [
-            'fasada' => '/images/dr-brkic-doboj.png',
+            'fasada' => '/images/klinika/zu-dr-brkic-doboj-1600.jpg',
             'ulaz' => '/images/klinika/ulaz-1200.jpg',
             'mreza' => '/images/klinika/mreza-1200.jpg',
             'krilo' => '/images/klinika/krilo-1200.jpg',
@@ -74,7 +74,7 @@ class Seo
             'name' => SiteSetting::val('site_name', 'ZU SC Dr Brkić'),
             'url' => $url.'/',
             'logo' => $url.'/images/logo-dr-brkic.png',
-            'image' => $url.'/images/dr-brkic-doboj.png',
+            'image' => $url.'/images/klinika/zu-dr-brkic-doboj-1600.jpg',
             'telephone' => SiteSetting::val('phone_primary', '053 961 777'),
             'email' => SiteSetting::val('email', 'info@drbrkic.ba'),
             'address' => [
