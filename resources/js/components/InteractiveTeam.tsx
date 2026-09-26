@@ -73,7 +73,10 @@ export default function InteractiveTeam() {
                                 role={member.profileUrl ? 'link' : 'button'}
                                 tabIndex={0}
                                 aria-label={`${member.name}, ${member.title}${member.profileUrl ? ', otvori profil' : ''}`}
-                                onMouseEnter={() => setActiveId(member.id)}
+                                onMouseEnter={() => {
+                                    setActiveId(member.id);
+                                    if (member.profileUrl) router.prefetch(member.profileUrl);
+                                }}
                                 onFocus={() => {
                                     setKeyboardId(member.id);
                                     setActiveId(member.id);

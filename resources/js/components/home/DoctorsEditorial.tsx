@@ -32,7 +32,7 @@ export default function DoctorsEditorial({ doctors }: { doctors: HomeDoctor[] })
                             key={doctor.slug}
                             className="group relative flex flex-col overflow-hidden rounded-xl border border-ink/10 bg-paper transition-all duration-300 hover:-translate-y-0.5 hover:border-teal-500/35 hover:shadow-[0_18px_40px_-24px_rgba(13,61,54,0.45)]"
                         >
-                            <Link href={`/doktori/${doctor.slug}`} className="absolute inset-0 z-[1]" aria-label={doctor.name} />
+                            <Link href={`/doktori/${doctor.slug}`} prefetch className="absolute inset-0 z-[1]" aria-label={doctor.name} />
                             <div className="relative p-2.5 pb-0">
                                 <DoctorPortrait
                                     name={doctor.name}

@@ -257,7 +257,7 @@ export default function DepartmentShow({ department, otherDepartments, seo }: De
                                 <ul className="mt-4 space-y-3">
                                     {department.doctors.map((doctor) => (
                                         <li key={doctor.slug}>
-                                            <Link href={`/doktori/${doctor.slug}`} className="group block">
+                                            <Link href={`/doktori/${doctor.slug}`} prefetch className="group block">
                                                 <span className="font-display font-semibold text-ink group-hover:text-teal-800">{doctor.name}</span>
                                                 <span className="block text-[0.85rem] text-ink-soft">{doctor.title}</span>
                                             </Link>

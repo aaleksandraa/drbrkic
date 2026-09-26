@@ -231,6 +231,7 @@ export default function DoctorShow({ doctor, otherDoctors, seo }: DoctorShowProp
                                 <Link
                                     key={other.slug}
                                     href={`/doktori/${other.slug}`}
+                                    prefetch
                                     className="group flex gap-4 rounded-xl border border-ink/10 bg-paper p-3 transition-colors hover:border-teal-500/35 hover:bg-teal-50/50"
                                 >
                                     <DoctorPortrait
