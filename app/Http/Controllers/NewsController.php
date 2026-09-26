@@ -111,16 +111,19 @@ class NewsController extends Controller
                 ogType: 'article',
                 ogImage: Seo::clinicImage($article->image_path),
                 jsonLd: [
-                    [
+                    array_filter([
                         '@context' => 'https://schema.org',
                         '@type' => 'NewsArticle',
                         'headline' => $article->title,
                         'description' => $article->excerpt,
                         'datePublished' => $article->published_at?->toIso8601String(),
-                        'author' => ['@type' => 'Organization', 'name' => 'ZU SC Dr Brkić'],
-                        'publisher' => ['@type' => 'Organization', 'name' => 'ZU SC Dr Brkić'],
+                        'dateModified' => $article->updated_at?->toIso8601String(),
+                        'inLanguage' => 'bs',
+                        'image' => $article->image_path ? Seo::clinicImage($article->image_path) : null,
+                        'author' => ['@id' => rtrim(config('app.url'), '/').'/#clinic'],
+                        'publisher' => ['@id' => rtrim(config('app.url'), '/').'/#clinic'],
                         'mainEntityOfPage' => rtrim(config('app.url'), '/').'/novosti/'.$article->slug,
-                    ],
+                    ], fn ($value) => $value !== null),
                 ],
             ),
         ]);

@@ -5,6 +5,7 @@ namespace App\Http\Middleware;
 use App\Models\Department;
 use App\Models\Service;
 use App\Models\SiteSetting;
+use App\Support\Tracking;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
@@ -38,6 +39,7 @@ class HandleInertiaRequests extends Middleware
                 'instagram' => SiteSetting::val('instagram', 'https://www.instagram.com/drbrkic/'),
                 'linkedin' => SiteSetting::val('linkedin', 'https://www.linkedin.com/company/dr-brkic'),
             ],
+            'trackingEnabled' => fn () => Tracking::enabled(),
             'nav' => function () {
                 $cached = Cache::get('nav.items');
                 if (is_array($cached) && (($cached['departments'] ?? []) !== [] || ($cached['services'] ?? []) !== [])) {

@@ -7,6 +7,7 @@ use App\Models\Doctor;
 use App\Models\NewsArticle;
 use App\Models\Service;
 use App\Models\SiteSetting;
+use App\Models\SpecialistVisit;
 use App\Support\Seo;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -17,7 +18,7 @@ class HomeController extends Controller
     {
         return Inertia::render('Home', $this->homeProps(
             path: '/',
-            jsonLd: [Seo::clinic()],
+            jsonLd: [Seo::clinic(), Seo::website()],
         ));
     }
 
@@ -26,6 +27,7 @@ class HomeController extends Controller
         return Inertia::render('HomeV2', $this->homeProps(
             path: '/v2',
             jsonLd: [],
+            robots: 'noindex, nofollow',
         ));
     }
 
@@ -33,8 +35,11 @@ class HomeController extends Controller
      * @param  array<int, array<string, mixed>>  $jsonLd
      * @return array<string, mixed>
      */
-    private function homeProps(string $path, array $jsonLd): array
-    {
+    private function homeProps(
+        string $path,
+        array $jsonLd,
+        string $robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+    ): array {
         $departments = Department::forHome()
             ->with(['services' => fn ($q) => $q->active()->orderBy('sort_order')])
             ->get()
@@ -101,6 +106,7 @@ class HomeController extends Controller
                 description: SiteSetting::val('meta_description', 'Radiologija i ultrazvuk, laboratorijske analize, porodična medicina, medicina rada i fizijatrija, stručna zdravstvena zaštita na jednom mjestu.'),
                 path: $path,
                 jsonLd: $jsonLd,
+                robots: $robots,
             ),
         ];
     }
@@ -108,7 +114,7 @@ class HomeController extends Controller
     /** @return array<int, array<string, mixed>> */
     private function upcomingVisits(): array
     {
-        return \App\Models\SpecialistVisit::upcoming()
+        return SpecialistVisit::upcoming()
             ->where('show_on_home', 1)
             ->with(['department:id,name,slug', 'news:id,slug,status'])
             ->limit(6)

@@ -19,6 +19,7 @@ export interface NavItem {
 
 export interface SharedProps {
     settings: SiteSettings;
+    trackingEnabled: boolean;
     nav: {
         departments: NavItem[];
         services: NavItem[];
@@ -35,6 +36,8 @@ export interface SeoData {
     ogType: string;
     ogImage: string;
     jsonLd: Record<string, unknown>[];
+    robots: string;
+    siteName: string;
 }
 
 export interface HomeDepartment {

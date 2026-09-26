@@ -63,12 +63,18 @@ class DatabaseSeeder extends Seeder
             'seo_suffix' => ' | ZU SC Dr Brkić Doboj',
             'meta_description' => 'ZU SC Dr Brkić Doboj – savremena dijagnostika (MR, CT, RTG, ultrazvuk, DEXA), laboratorija, porodična medicina, medicina rada, fizijatrija i specijalistički pregledi na jednom mjestu. 20 godina sa vama.',
             'lymph_drainage_whatsapp' => '+41 78 620 11 90',
-            'ga4_id' => '',
-            'gsc_verification' => '',
         ];
 
         foreach ($settings as $key => $value) {
             SiteSetting::updateOrCreate(['key' => $key], ['value' => $value]);
+        }
+
+        foreach ([
+            'ga4_id' => '',
+            'gtm_id' => '',
+            'gsc_verification' => '',
+        ] as $key => $value) {
+            SiteSetting::firstOrCreate(['key' => $key], ['value' => $value]);
         }
     }
 

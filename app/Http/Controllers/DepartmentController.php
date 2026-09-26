@@ -67,13 +67,23 @@ class DepartmentController extends Controller
                 ogTitle: $department->og_title,
                 ogDescription: $department->og_description,
                 ogImage: Seo::clinicImage($department->image_path),
-                jsonLd: [
+                jsonLd: array_values(array_filter([
+                    [
+                        '@context' => 'https://schema.org',
+                        '@type' => 'MedicalWebPage',
+                        'name' => $department->page_title ?? $department->name,
+                        'description' => $department->short_description,
+                        'url' => rtrim(config('app.url'), '/').'/odjeljenja/'.$department->slug,
+                        'inLanguage' => 'bs',
+                        'about' => ['@id' => rtrim(config('app.url'), '/').'/#clinic'],
+                    ],
+                    Seo::faqPage($department->faq ?? []),
                     Seo::breadcrumbs([
                         ['name' => 'Početna', 'path' => '/'],
                         ['name' => 'Odjeljenja', 'path' => '/#odjeljenja'],
                         ['name' => $department->name, 'path' => '/odjeljenja/'.$department->slug],
                     ]),
-                ],
+                ])),
             ),
         ]);
     }

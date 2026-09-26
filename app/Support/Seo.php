@@ -21,6 +21,7 @@ class Seo
         string $ogType = 'website',
         ?string $ogImage = null,
         array $jsonLd = [],
+        string $robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
     ): array {
         $suffix = SiteSetting::val('seo_suffix', ' | ZU SC Dr Brkić Doboj');
         $url = rtrim(config('app.url'), '/');
@@ -33,7 +34,9 @@ class Seo
             'ogDescription' => $ogDescription ?? $description,
             'ogType' => $ogType,
             'ogImage' => $ogImage ?? self::clinicImage(),
-            'jsonLd' => $jsonLd,
+            'jsonLd' => array_values($jsonLd),
+            'robots' => $robots,
+            'siteName' => SiteSetting::val('site_name', 'ZU SC Dr Brkić'),
         ];
     }
 
@@ -59,6 +62,17 @@ class Seo
         return $url.($files[$crop] ?? $files['fasada']);
     }
 
+    public static function absolute(string $path = '/'): string
+    {
+        $base = rtrim((string) config('app.url'), '/');
+
+        if ($path === '/' || $path === '') {
+            return $base.'/';
+        }
+
+        return $base.'/'.ltrim($path, '/');
+    }
+
     /**
      * Base MedicalClinic organization schema built from real site settings.
      *
@@ -67,19 +81,31 @@ class Seo
     public static function clinic(): array
     {
         $url = rtrim(config('app.url'), '/');
+        $address = SiteSetting::val('address', 'Bukovica Mala bb');
+        $city = SiteSetting::val('city', '74000 Doboj');
 
         return [
             '@context' => 'https://schema.org',
             '@type' => 'MedicalClinic',
+            '@id' => $url.'/#clinic',
             'name' => SiteSetting::val('site_name', 'ZU SC Dr Brkić'),
+            'description' => SiteSetting::val('meta_description'),
             'url' => $url.'/',
             'logo' => $url.'/images/logo-dr-brkic.png',
             'image' => $url.'/images/klinika/zu-dr-brkic-doboj-1600.jpg',
             'telephone' => SiteSetting::val('phone_primary', '053 961 777'),
             'email' => SiteSetting::val('email', 'info@drbrkic.ba'),
+            'inLanguage' => 'bs',
+            'currenciesAccepted' => 'BAM',
+            'isAcceptingNewPatients' => true,
+            'hasMap' => 'https://www.google.com/maps/search/?api=1&query='.rawurlencode('ZU SC Dr Brkić, '.$address.', '.$city),
+            'areaServed' => [
+                ['@type' => 'City', 'name' => 'Doboj'],
+                ['@type' => 'Country', 'name' => 'Bosna i Hercegovina'],
+            ],
             'address' => [
                 '@type' => 'PostalAddress',
-                'streetAddress' => SiteSetting::val('address', 'Bukovica Mala bb'),
+                'streetAddress' => $address,
                 'addressLocality' => 'Doboj',
                 'postalCode' => '74000',
                 'addressCountry' => 'BA',
@@ -133,6 +159,66 @@ class Seo
                 'name' => $item['name'],
                 'item' => $url.($item['path'] === '/' ? '/' : '/'.ltrim($item['path'], '/')),
             ])->all(),
+        ];
+    }
+
+    /**
+     * WebSite node linked to the clinic entity.
+     *
+     * @return array<string, mixed>
+     */
+    public static function website(): array
+    {
+        $url = rtrim(config('app.url'), '/');
+
+        return [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebSite',
+            '@id' => $url.'/#website',
+            'name' => SiteSetting::val('site_name', 'ZU SC Dr Brkić'),
+            'url' => $url.'/',
+            'inLanguage' => 'bs',
+            'description' => SiteSetting::val('meta_description'),
+            'publisher' => ['@id' => $url.'/#clinic'],
+        ];
+    }
+
+    /**
+     * FAQPage schema. Returns null when there are no complete pairs.
+     *
+     * @param  array<int, array<string, mixed>>  $faq
+     * @return array<string, mixed>|null
+     */
+    public static function faqPage(array $faq): ?array
+    {
+        $entities = [];
+
+        foreach ($faq as $item) {
+            $question = trim((string) ($item['question'] ?? ''));
+            $answer = trim((string) ($item['answer'] ?? ''));
+
+            if ($question === '' || $answer === '') {
+                continue;
+            }
+
+            $entities[] = [
+                '@type' => 'Question',
+                'name' => $question,
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => $answer,
+                ],
+            ];
+        }
+
+        if ($entities === []) {
+            return null;
+        }
+
+        return [
+            '@context' => 'https://schema.org',
+            '@type' => 'FAQPage',
+            'mainEntity' => $entities,
         ];
     }
 }

@@ -96,17 +96,17 @@ class DoctorController extends Controller
                     ? rtrim((string) config('app.url'), '/').$doctor->photo_path
                     : Seo::clinicImage($doctor->department?->image_path),
                 jsonLd: [
-                    [
+                    array_filter([
                         '@context' => 'https://schema.org',
                         '@type' => 'Physician',
                         'name' => $doctor->name,
                         'medicalSpecialty' => $doctor->specialty,
                         'url' => rtrim(config('app.url'), '/').'/doktori/'.$doctor->slug,
-                        'worksFor' => [
-                            '@type' => 'MedicalClinic',
-                            'name' => 'ZU SC Dr Brkić',
-                        ],
-                    ],
+                        'image' => $doctor->photo_path
+                            ? rtrim((string) config('app.url'), '/').'/'.ltrim($doctor->photo_path, '/')
+                            : null,
+                        'worksFor' => ['@id' => rtrim(config('app.url'), '/').'/#clinic'],
+                    ], fn ($value) => $value !== null),
                     Seo::breadcrumbs([
                         ['name' => 'Početna', 'path' => '/'],
                         ['name' => 'Doktori', 'path' => '/doktori'],

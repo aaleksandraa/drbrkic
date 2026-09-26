@@ -77,20 +77,22 @@ class ServiceController extends Controller
                 ogTitle: $service->og_title,
                 ogDescription: $service->og_description,
                 ogImage: $ogImage,
-                jsonLd: [
+                jsonLd: array_values(array_filter([
                     [
                         '@context' => 'https://schema.org',
                         '@type' => 'MedicalProcedure',
                         'name' => $service->name,
                         'description' => $service->summary,
                         'url' => rtrim(config('app.url'), '/').'/usluge/'.$service->slug,
+                        'provider' => ['@id' => rtrim(config('app.url'), '/').'/#clinic'],
                     ],
+                    Seo::faqPage($service->faq ?? []),
                     Seo::breadcrumbs([
                         ['name' => 'Početna', 'path' => '/'],
                         ['name' => 'Usluge', 'path' => '/#usluge'],
                         ['name' => $service->name, 'path' => '/usluge/'.$service->slug],
                     ]),
-                ],
+                ])),
             ),
         ]);
     }

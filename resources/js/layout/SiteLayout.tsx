@@ -4,6 +4,7 @@ import Header from '@/layout/Header';
 import Footer from '@/layout/Footer';
 import MobileContactBar from '@/layout/MobileContactBar';
 import Seo from '@/components/Seo';
+import ConsentBanner from '@/components/ConsentBanner';
 import type { SeoData } from '@/types';
 
 export default function SiteLayout({ seo, children }: { seo: SeoData; children: ReactNode }) {
@@ -15,6 +16,7 @@ export default function SiteLayout({ seo, children }: { seo: SeoData; children: 
             <main id="sadrzaj">{children}</main>
             <Footer />
             <MobileContactBar />
+            <ConsentBanner />
         </>
     );
 }

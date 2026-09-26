@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import SiteLayout from '@/layout/SiteLayout';
 import HeroV2 from '@/components/home-v2/HeroV2';
 import VisitsAndStatsV2 from '@/components/home-v2/VisitsAndStatsV2';
@@ -39,9 +39,6 @@ export default function HomeV2({
 }: HomeV2Props) {
     return (
         <SiteLayout seo={seo}>
-            <Head>
-                <meta name="robots" content="noindex, nofollow" />
-            </Head>
             <HeroV2 />
             <VisitsAndStatsV2 visits={specialistVisits} />
             <DepartmentsV2 departments={departments} />
