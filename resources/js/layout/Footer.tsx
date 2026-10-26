@@ -15,6 +15,7 @@ export default function Footer() {
         { label: 'Novosti', href: '/novosti' },
         { label: 'Cjenovnik', href: '/cjenovnik' },
         { label: 'Kontakt', href: '/kontakt' },
+        { label: 'Politika privatnosti', href: '/politika-privatnosti' },
     ];
 
     const linkRow = 'flex flex-wrap items-center justify-center gap-x-3.5 gap-y-2 text-[0.9rem] lg:flex-col lg:items-start lg:gap-y-2.5 lg:text-[0.95rem]';
@@ -102,9 +103,17 @@ export default function Footer() {
                     </div>
                 </div>
 
-                <div className="mt-10 flex flex-col items-center gap-2 border-t border-white/10 pt-6 text-center text-[0.85rem] text-teal-100/50 sm:mt-14 sm:flex-row sm:justify-between sm:text-left">
+                <div className="mt-10 flex flex-col items-center gap-3 border-t border-white/10 pt-6 text-center text-[0.85rem] text-teal-100/50 sm:mt-14 sm:flex-row sm:items-center sm:justify-between sm:text-left">
                     <p>© {year} ZU SC Dr Brkić. Sva prava zadržana.</p>
-                    <p className="meta-label">Doboj · EST. 2006</p>
+                    <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 sm:justify-end">
+                        <Link href="/politika-privatnosti" prefetch className="transition-colors hover:text-white">
+                            Politika privatnosti
+                        </Link>
+                        <span aria-hidden="true" className="text-white/25">
+                            ·
+                        </span>
+                        <span className="meta-label text-teal-100/50">Doboj · EST. 2006</span>
+                    </p>
                 </div>
             </div>
         </footer>

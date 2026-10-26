@@ -108,6 +108,16 @@ class SeoInfrastructureTest extends TestCase
         $response->assertDontSee('googletagmanager.com/gtag/js', false);
     }
 
+    public function test_privacy_policy_page_is_public(): void
+    {
+        $this->get('/politika-privatnosti')
+            ->assertOk()
+            ->assertSee('"component":"PrivacyPolicy"', false)
+            ->assertSee('/politika-privatnosti', false);
+
+        $this->get('/sitemap.xml')->assertSee('/politika-privatnosti', false);
+    }
+
     public function test_draft_home_and_missing_pages_are_not_indexed(): void
     {
         $this->get('/v2')->assertOk()->assertSee('noindex, nofollow', false);

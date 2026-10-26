@@ -16,6 +16,7 @@ class SitemapBuilder
             self::entry('/', '1.0', 'weekly', null, Seo::clinicImage('fasada'), 'ZU SC Dr Brkić Doboj'),
             self::entry('/o-nama', '0.7', 'monthly'),
             self::entry('/kontakt', '0.8', 'monthly'),
+            self::entry('/politika-privatnosti', '0.5', 'yearly'),
             self::entry('/cjenovnik', '0.8', 'weekly'),
             self::entry('/doktori', '0.8', 'weekly'),
             self::entry('/novosti', '0.8', 'daily'),

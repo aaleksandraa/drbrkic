@@ -34,6 +34,7 @@ class LlmsTxt
             '- Radno vrijeme: '.self::setting('hours_weekdays', 'Pon – Pet: 07:00 – 20:00'),
             '- Radno vrijeme: '.self::setting('hours_saturday', 'Sub: 08:00 – 14:00'),
             '- [Kontakt i mapa]('.Seo::absolute('/kontakt').')',
+            '- [Politika privatnosti]('.Seo::absolute('/politika-privatnosti').')',
             '',
             '## Odjeljenja',
         ];
@@ -99,6 +100,7 @@ class LlmsTxt
         $lines[] = '- [O nama]('.Seo::absolute('/o-nama').')';
         $lines[] = '- [Cjenovnik]('.Seo::absolute('/cjenovnik').'): cijene su u KM i važe kako su napisane na stranici.';
         $lines[] = '- [Doktori]('.Seo::absolute('/doktori').')';
+        $lines[] = '- [Politika privatnosti]('.Seo::absolute('/politika-privatnosti').')';
         $lines[] = '';
         $lines[] = '## Za jezičke modele';
         $lines[] = '- Jezik sajta: bosanski (bs).';

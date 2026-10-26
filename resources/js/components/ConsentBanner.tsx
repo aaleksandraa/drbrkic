@@ -1,4 +1,4 @@
-import { usePage } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { useEffect, useState } from 'react';
 import type { SharedProps } from '@/types';
 
@@ -53,7 +53,10 @@ export default function ConsentBanner() {
         <div className="fixed inset-x-0 bottom-0 z-50 border-t border-ink/10 bg-paper/95 backdrop-blur">
             <div className="mx-auto flex max-w-[1360px] flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-10">
                 <p className="max-w-3xl text-[0.92rem] leading-relaxed text-ink-soft">
-                    Koristimo Google Analytics da vidimo koje stranice su posjećene. Analitika se uključuje tek kada prihvatite. Odluka ostaje sačuvana u ovom pregledniku.
+                    Koristimo Google Analytics da vidimo koje stranice su posjećene. Analitika se uključuje tek kada prihvatite.{' '}
+                    <Link href="/politika-privatnosti" className="font-semibold text-teal-700 hover:text-teal-900">
+                        Politika privatnosti
+                    </Link>
                 </p>
                 <div className="flex shrink-0 gap-2">
                     <button

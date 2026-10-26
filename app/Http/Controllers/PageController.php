@@ -21,6 +21,17 @@ class PageController extends Controller
         ]);
     }
 
+    public function privacyPolicy(): Response
+    {
+        return Inertia::render('PrivacyPolicy', [
+            'seo' => Seo::make(
+                title: 'Politika privatnosti',
+                description: 'Politika privatnosti ZU SC Dr Brkić — prikupljanje, obrada i zaštita ličnih i zdravstvenih podataka u skladu sa zakonom BiH.',
+                path: '/politika-privatnosti',
+            ),
+        ]);
+    }
+
     public function priceList(): Response
     {
         $payload = PriceListDocument::payload();
