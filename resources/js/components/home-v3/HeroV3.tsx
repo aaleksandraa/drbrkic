@@ -8,7 +8,8 @@ import {
     PinOutlineIcon,
 } from '@/components/home-v2/icons';
 import { useOpenStatus } from '@/components/home-v3/useOpenStatus';
-import { mapsNavHref, phoneHref, type SharedProps } from '@/types';
+import VisitsTickerV3 from '@/components/home-v3/VisitsTickerV3';
+import { mapsNavHref, phoneHref, type SharedProps, type SpecialistVisitItem } from '@/types';
 
 const QUICK_LINKS = [
     { label: 'MR, CT, RTG i ultrazvuk', href: '/odjeljenja/radiologija' },
@@ -29,7 +30,7 @@ function StatusDot({ isOpen }: { isOpen: boolean }) {
     );
 }
 
-export default function HeroV3() {
+export default function HeroV3({ visits }: { visits: SpecialistVisitItem[] }) {
     const { settings } = usePage<SharedProps>().props;
     const status = useOpenStatus(settings.hoursWeekdays, settings.hoursSaturday);
 
@@ -44,7 +45,7 @@ export default function HeroV3() {
                 className="absolute -bottom-48 right-0 -z-10 size-[30rem] rounded-full bg-teal-100/80 blur-3xl"
             />
 
-            <div className="mx-auto grid max-w-[1360px] gap-8 px-4 pb-10 pt-8 sm:px-6 sm:pb-14 sm:pt-12 lg:grid-cols-12 lg:gap-10 lg:px-10 lg:pb-20 lg:pt-16">
+            <div className="mx-auto grid max-w-[1360px] grid-cols-[minmax(0,1fr)] gap-8 px-4 pb-10 pt-8 sm:px-6 sm:pb-14 sm:pt-12 lg:grid-cols-12 lg:gap-10 lg:px-10 lg:pb-20 lg:pt-16">
                 <div className="flex flex-col justify-center lg:col-span-6">
                     <p
                         className="hero-rise inline-flex w-fit items-center gap-2 rounded-full border border-ink/10 bg-white/80 px-3.5 py-1.5 text-[0.8rem] font-medium text-ink-soft backdrop-blur"
@@ -91,14 +92,14 @@ export default function HeroV3() {
                         </a>
                     </div>
 
-                    <div className="hero-rise mt-9" style={{ '--rise-delay': '240ms' } as React.CSSProperties}>
+                    <div className="hero-rise mt-7 sm:mt-9" style={{ '--rise-delay': '240ms' } as React.CSSProperties}>
                         <p className="text-[0.82rem] font-semibold text-ink">Šta vam treba?</p>
-                        <ul className="mt-3 flex flex-wrap gap-2">
+                        <ul className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
                             {QUICK_LINKS.map((item) => (
-                                <li key={item.href}>
+                                <li key={item.href} className="shrink-0">
                                     <Link
                                         href={item.href}
-                                        className="inline-flex items-center rounded-full border border-teal-600/20 bg-white px-3.5 py-2 text-[0.85rem] font-medium text-teal-900 transition-colors hover:border-teal-600 hover:bg-teal-600 hover:text-white"
+                                        className="inline-flex items-center whitespace-nowrap rounded-full border border-teal-600/20 bg-white px-3.5 py-2 text-[0.85rem] font-medium text-teal-900 transition-colors hover:border-teal-600 hover:bg-teal-600 hover:text-white"
                                     >
                                         {item.label}
                                     </Link>
@@ -106,6 +107,10 @@ export default function HeroV3() {
                             ))}
                         </ul>
                     </div>
+                </div>
+
+                <div className="hero-rise min-w-0 lg:order-last lg:col-span-12" style={{ '--rise-delay': '280ms' } as React.CSSProperties}>
+                    <VisitsTickerV3 visits={visits} />
                 </div>
 
                 <div

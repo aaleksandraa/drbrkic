@@ -28,7 +28,7 @@ interface HomeV3Props {
 export default function HomeV3({ departments, services, doctors, news, specialistVisits, seo }: HomeV3Props) {
     return (
         <SiteLayout seo={seo}>
-            <HeroV3 />
+            <HeroV3 visits={specialistVisits} />
             <VisitsV3 visits={specialistVisits} />
             <DepartmentExplorerV3 departments={departments} />
             <ServicesV3 services={services} />
