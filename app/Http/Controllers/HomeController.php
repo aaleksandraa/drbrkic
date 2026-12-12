@@ -31,6 +31,15 @@ class HomeController extends Controller
         ));
     }
 
+    public function v3(): Response
+    {
+        return Inertia::render('HomeV3', $this->homeProps(
+            path: '/v3',
+            jsonLd: [],
+            robots: 'noindex, nofollow',
+        ));
+    }
+
     /**
      * @param  array<int, array<string, mixed>>  $jsonLd
      * @return array<string, mixed>

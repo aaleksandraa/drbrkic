@@ -19,6 +19,7 @@ use Inertia\Inertia;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/v2', [HomeController::class, 'v2'])->name('home.v2');
+Route::get('/v3', [HomeController::class, 'v3'])->name('home.v3');
 Route::get('/o-nama', [PageController::class, 'about'])->name('about');
 Route::get('/politika-privatnosti', [PageController::class, 'privacyPolicy'])->name('privacy-policy');
 Route::get('/cjenovnik', [PageController::class, 'priceList'])->name('price-list');
