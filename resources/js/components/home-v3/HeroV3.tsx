@@ -68,20 +68,28 @@ export default function HeroV3({ visits, news }: HeroV3Props) {
             </div>
 
             {article && (
-                <div className="bg-mineral">
-                    <div className="mx-auto flex max-w-[1360px] items-center gap-3 px-4 py-3 text-[0.9rem] sm:px-6 lg:px-10">
-                        <span className="shrink-0 font-semibold text-teal-700">Novosti</span>
-                        <span aria-hidden="true" className="text-ink-faint">
-                            /
+                <div className="bg-teal-800">
+                    <Link
+                        href={`/novosti/${article.slug}`}
+                        className="group mx-auto flex max-w-[1360px] items-center gap-3 px-4 py-3.5 sm:gap-4 sm:px-6 sm:py-4 lg:px-10"
+                    >
+                        <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-3 py-1 text-[0.72rem] font-bold uppercase tracking-[0.1em] text-teal-800 sm:text-[0.75rem]">
+                            <span aria-hidden="true" className="size-1.5 animate-pulse rounded-full bg-teal-500" />
+                            Novosti
                         </span>
-                        <Link
-                            href={`/novosti/${article.slug}`}
-                            className="group inline-flex min-w-0 items-center gap-2 text-ink transition-colors hover:text-teal-800"
-                        >
-                            <span className="truncate">{article.title}</span>
-                            <ArrowRightIcon className="h-2 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
-                        </Link>
-                    </div>
+                        {article.publishedAt && (
+                            <span className="hidden shrink-0 text-[0.88rem] tabular-nums text-teal-100/70 md:inline">
+                                {article.publishedAt}
+                            </span>
+                        )}
+                        <span className="line-clamp-2 min-w-0 flex-1 font-display text-[0.98rem] font-semibold leading-snug text-white sm:truncate sm:text-[1.1rem]">
+                            {article.title}
+                        </span>
+                        <span className="inline-flex shrink-0 items-center gap-2 text-[0.9rem] font-semibold text-teal-100 transition-colors group-hover:text-white">
+                            <span className="hidden sm:inline">Pročitajte</span>
+                            <ArrowRightIcon className="h-2.5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
+                        </span>
+                    </Link>
                 </div>
             )}
 
