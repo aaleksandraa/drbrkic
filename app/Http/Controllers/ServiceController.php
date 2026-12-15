@@ -17,7 +17,10 @@ class ServiceController extends Controller
     {
         $service = Service::active()
             ->where('slug', $slug)
-            ->with('department:id,name,slug,image_path,gallery')
+            ->with([
+                'department:id,name,slug,image_path,gallery',
+                'doctors' => fn ($q) => $q->active()->orderBy('sort_order'),
+            ])
             ->firstOrFail();
 
         $related = Service::active()
@@ -60,6 +63,7 @@ class ServiceController extends Controller
                 'image' => $service->image_path ?: $service->department?->image_path,
                 'gallery' => $service->department?->gallery ?? [],
                 'department' => $service->department?->only(['name', 'slug']),
+                'doctors' => $service->doctors->map->toListItem()->values(),
                 'priceListHash' => PriceListDocument::hashFor($service->slug, $service->department?->slug),
                 'hero' => $hero,
                 'lymphDrainage' => $lymphDrainage,

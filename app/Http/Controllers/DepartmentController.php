@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Department;
+use App\Models\Doctor;
 use App\Models\SpecialistVisit;
 use App\Support\ConsultingSpecialists;
 use App\Support\ImagingPreparation;
@@ -16,11 +17,15 @@ class DepartmentController extends Controller
     {
         $department = Department::active()
             ->where('slug', $slug)
-            ->with([
-                'services' => fn ($q) => $q->active()->orderBy('sort_order'),
-                'doctors' => fn ($q) => $q->active()->orderBy('sort_order'),
-            ])
+            ->with(['services' => fn ($q) => $q->active()->orderBy('sort_order')])
             ->firstOrFail();
+
+        $doctors = Doctor::active()
+            ->where(fn ($q) => $q
+                ->where('department_id', $department->id)
+                ->orWhereHas('services', fn ($s) => $s->active()->where('department_id', $department->id)))
+            ->orderBy('sort_order')
+            ->get();
 
         $others = Department::active()
             ->where('id', '!=', $department->id)
@@ -42,7 +47,7 @@ class DepartmentController extends Controller
                 'image' => $department->image_path,
                 'gallery' => $department->gallery ?? [],
                 'services' => $department->services->map->only(['name', 'slug', 'summary', 'label'])->values(),
-                'doctors' => $department->doctors->map->only(['name', 'slug', 'title'])->values(),
+                'doctors' => $doctors->map->toListItem()->values(),
                 'consultants' => ConsultingSpecialists::forDepartment($department->slug),
                 'upcomingVisits' => $department->slug === 'specijalisticki-pregledi'
                     ? SpecialistVisit::upcoming()

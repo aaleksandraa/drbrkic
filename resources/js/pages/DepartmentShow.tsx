@@ -5,6 +5,7 @@ import FaqAccordion from '@/components/FaqAccordion';
 import ClinicImage from '@/components/ClinicImage';
 import PhoneIcon from '@/components/PhoneIcon';
 import PreparationGuide from '@/components/PreparationGuide';
+import DoctorList, { type DoctorListItem } from '@/components/DoctorList';
 import type { Consultant, Faq, PreparationGuideData, SeoData, SharedProps, SpecialistVisitItem } from '@/types';
 import { priceListHref, telHref, visitTimeLabel } from '@/types';
 
@@ -22,7 +23,7 @@ interface DepartmentShowProps {
         image: string | null;
         gallery: string[];
         services: { name: string; slug: string; summary: string | null; label: string | null }[];
-        doctors: { name: string; slug: string; title: string | null }[];
+        doctors: DoctorListItem[];
         consultants: { roster: Consultant[]; fields: string[] } | null;
         upcomingVisits: SpecialistVisitItem[];
     };
@@ -177,6 +178,12 @@ export default function DepartmentShow({ department, otherDepartments, seo }: De
                             </section>
                         )}
 
+                        <DoctorList
+                            doctors={department.doctors}
+                            heading="Doktori"
+                            intro="Doktori koji rade na ovom odjeljenju ili obavljaju njegove usluge."
+                        />
+
                         {department.preparation && (
                             <PreparationGuide
                                 data={department.preparation}
@@ -247,20 +254,6 @@ export default function DepartmentShow({ department, otherDepartments, seo }: De
                                     {department.consultants.fields.map((field) => (
                                         <li key={field} className="text-[0.92rem] leading-snug text-ink">
                                             {field}
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        ) : department.doctors.length > 0 ? (
-                            <div className="border border-ink/12 p-6">
-                                <h2 className="meta-label text-ink-faint">Doktori odjeljenja</h2>
-                                <ul className="mt-4 space-y-3">
-                                    {department.doctors.map((doctor) => (
-                                        <li key={doctor.slug}>
-                                            <Link href={`/doktori/${doctor.slug}`} prefetch className="group block">
-                                                <span className="font-display font-semibold text-ink group-hover:text-teal-800">{doctor.name}</span>
-                                                <span className="block text-[0.85rem] text-ink-soft">{doctor.title}</span>
-                                            </Link>
                                         </li>
                                     ))}
                                 </ul>

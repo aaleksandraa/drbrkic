@@ -35,4 +35,16 @@ class Doctor extends Model
     {
         return $query->active()->where('show_on_home', 1)->orderBy('sort_order');
     }
+
+    /** @return array<string, string|null> */
+    public function toListItem(): array
+    {
+        return [
+            'name' => $this->name,
+            'slug' => $this->slug,
+            'title' => $this->title,
+            'specialty' => $this->specialty,
+            'photo' => $this->photo_path,
+        ];
+    }
 }

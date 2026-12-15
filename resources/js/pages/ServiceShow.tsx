@@ -5,6 +5,7 @@ import FaqAccordion from '@/components/FaqAccordion';
 import ClinicImage from '@/components/ClinicImage';
 import PhoneIcon from '@/components/PhoneIcon';
 import PreparationGuide from '@/components/PreparationGuide';
+import DoctorList, { type DoctorListItem } from '@/components/DoctorList';
 import LymphDrainagePanel, { LymphDrainageAside, WhatsAppHeroLink } from '@/components/LymphDrainagePanel';
 import { SectionMeta } from '@/components/Motif';
 import type { Faq, LymphDrainageContent, NavItem, PreparationGuideData, SeoData, ServiceHeroPhoto, SharedProps } from '@/types';
@@ -27,6 +28,7 @@ interface ServiceShowProps {
         image: string | null;
         gallery: string[];
         department: NavItem | null;
+        doctors: DoctorListItem[];
         priceListHash: string;
         hero: ServiceHeroPhoto | null;
         lymphDrainage: LymphDrainageContent | null;
@@ -138,6 +140,11 @@ export default function ServiceShow({ service, relatedServices, seo }: ServiceSh
                                 ) : null}
                             </>
                         )}
+
+                        <DoctorList
+                            doctors={service.doctors}
+                            heading={service.doctors.length === 1 ? 'Doktor za ovu uslugu' : 'Doktori za ovu uslugu'}
+                        />
 
                         {isPreparationGuide(service.preparation) ? (
                             <PreparationGuide data={service.preparation} />
