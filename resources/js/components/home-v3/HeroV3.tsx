@@ -1,5 +1,4 @@
 import { Link } from '@inertiajs/react';
-import ClinicImage from '@/components/ClinicImage';
 import { ArrowRightIcon, CalendarIcon } from '@/components/home-v2/icons';
 import VisitsTableV3 from '@/components/home-v3/VisitsTableV3';
 import type { HomeNewsArticle, SpecialistVisitItem } from '@/types';
@@ -14,17 +13,30 @@ export default function HeroV3({ visits, news }: HeroV3Props) {
 
     return (
         <section aria-labelledby="v3-naslov" className="bg-white">
-            <div className="mx-auto grid max-w-[1360px] grid-cols-[minmax(0,1fr)] gap-6 px-4 pb-8 pt-5 sm:px-6 sm:pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-center lg:gap-12 lg:px-10 lg:pb-12 lg:pt-12">
-                <div className="hero-rise lg:order-2" style={{ '--rise-delay': '120ms' } as React.CSSProperties}>
-                    <ClinicImage
-                        crop="fasada"
-                        priority
-                        className="aspect-[16/9] w-full rounded-xl object-cover lg:aspect-[16/8.6]"
-                        sizes="(min-width: 1024px) 55vw, 100vw"
+            <div className="relative isolate overflow-hidden lg:flex lg:min-h-[34rem] lg:items-center xl:min-h-[38rem]">
+                <picture className="pointer-events-none block lg:absolute lg:inset-y-0 lg:right-0 lg:-z-20 lg:w-[72%]">
+                    <source
+                        type="image/webp"
+                        srcSet="/images/klinika/zu-dr-brkic-panorama-768.webp 768w, /images/klinika/zu-dr-brkic-panorama-1280.webp 1280w"
+                        sizes="(min-width: 1024px) 72vw, 100vw"
                     />
-                </div>
+                    <img
+                        src="/images/klinika/zu-dr-brkic-panorama-1280.jpg"
+                        srcSet="/images/klinika/zu-dr-brkic-panorama-768.jpg 768w, /images/klinika/zu-dr-brkic-panorama-1280.jpg 1280w"
+                        sizes="(min-width: 1024px) 72vw, 100vw"
+                        width={1280}
+                        height={720}
+                        alt="Objekat ZU Dr Brkić u Doboju — specijalistička ordinacija i apoteka"
+                        fetchPriority="high"
+                        className="aspect-[16/10] w-full object-cover object-[65%_center] [mask-image:linear-gradient(to_bottom,black_75%,transparent)] lg:aspect-auto lg:h-full lg:object-[center_60%] lg:[mask-image:none]"
+                    />
+                </picture>
+                <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 left-0 -z-10 hidden w-[62%] bg-[linear-gradient(to_right,white_58%,transparent)] lg:block"
+                />
 
-                <div className="lg:order-1">
+                <div className="relative mx-auto w-full max-w-[1360px] px-4 pb-8 pt-2 sm:px-6 lg:px-10 lg:py-14">
                     <p
                         className="hero-rise text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-teal-700 sm:text-[0.8rem]"
                         style={{ '--rise-delay': '0ms' } as React.CSSProperties}
@@ -33,13 +45,13 @@ export default function HeroV3({ visits, news }: HeroV3Props) {
                     </p>
                     <h1
                         id="v3-naslov"
-                        className="hero-rise mt-3 font-display text-[1.9rem] font-bold leading-[1.1] tracking-[-0.03em] text-ink sm:text-[2.6rem] xl:text-[3.1rem]"
+                        className="hero-rise mt-3 font-display text-[1.9rem] font-bold leading-[1.1] tracking-[-0.03em] text-ink sm:text-[2.6rem] lg:max-w-[33rem] xl:max-w-[36rem] xl:text-[3.1rem]"
                         style={{ '--rise-delay': '60ms' } as React.CSSProperties}
                     >
                         Specijalistički pregledi i dijagnostika u Doboju
                     </h1>
                     <p
-                        className="hero-rise mt-4 max-w-xl text-[0.98rem] leading-relaxed text-ink-soft sm:text-[1.05rem]"
+                        className="hero-rise mt-4 max-w-xl text-[0.98rem] lg:max-w-[33rem] xl:max-w-[36rem] leading-relaxed text-ink-soft sm:text-[1.05rem]"
                         style={{ '--rise-delay': '120ms' } as React.CSSProperties}
                     >
                         Radiologija i ultrazvuk, laboratorijske analize, porodična medicina, medicina rada, fizijatrija i
