@@ -61,7 +61,9 @@ export default function DoctorShow({ doctor, otherDoctors, seo }: DoctorShowProp
             </div>
 
             <div className="mx-auto max-w-[1360px] px-4 py-8 sm:px-6 sm:py-12 lg:px-10 lg:py-16">
-                <div className="flex flex-col gap-8 md:flex-row md:items-start md:gap-10 lg:gap-14">
+                <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_18.5rem] lg:gap-14 xl:gap-16">
+                <div className="min-w-0">
+                <div className="flex flex-col gap-8 md:flex-row md:items-start md:gap-10 lg:gap-12">
                     <DoctorPortrait
                         name={doctor.name}
                         photo={doctor.photo}
@@ -124,8 +126,7 @@ export default function DoctorShow({ doctor, otherDoctors, seo }: DoctorShowProp
                     </div>
                 </div>
 
-                <div className="mt-12 grid gap-12 border-t border-ink/10 pt-12 lg:grid-cols-[minmax(0,1fr)_18.5rem] lg:gap-16 lg:pt-14">
-                    <div className="min-w-0 space-y-12">
+                    <div className="mt-12 min-w-0 space-y-12 border-t border-ink/10 pt-12 lg:pt-14">
                         {educationLines.length > 0 && (
                             <section aria-labelledby="diploma">
                                 <SectionMeta index="01" label="Obrazovanje" />
@@ -180,6 +181,7 @@ export default function DoctorShow({ doctor, otherDoctors, seo }: DoctorShowProp
                             </section>
                         )}
                     </div>
+                </div>
 
                     <aside className="lg:sticky lg:top-28 lg:self-start">
                         <div className="rounded-xl border border-ink/12 bg-teal-900 p-6 text-white sm:p-7">
