@@ -1,9 +1,9 @@
-import { usePage } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { ArrowRightIcon } from '@/components/home-v2/icons';
 import { countdownLabel, useClinicToday } from '@/components/home-v3/visits';
 import { phoneHref, type SharedProps, type SpecialistVisitItem } from '@/types';
 
-const MAX_ROWS = 4;
+const MAX_ROWS = 6;
 
 const shortDate = (visit: SpecialistVisitItem) => `${Number(visit.day)}. ${visit.month.toLowerCase()}.`;
 
@@ -18,13 +18,13 @@ export default function VisitsTableV3({ visits }: { visits: SpecialistVisitItem[
                 <h2 className="font-display text-[1.45rem] font-bold tracking-[-0.02em] text-ink sm:text-[1.8rem]">
                     Dolasci specijalista
                 </h2>
-                <a
-                    href="#dolasci"
+                <Link
+                    href="/novosti"
                     className="inline-flex shrink-0 items-center gap-2 text-[0.88rem] font-semibold text-teal-700 transition-colors hover:text-teal-900"
                 >
-                    Svi termini
+                    Sve najave
                     <ArrowRightIcon className="h-2 w-4 shrink-0" />
-                </a>
+                </Link>
             </div>
 
             {visits.length > 0 ? (

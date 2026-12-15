@@ -1,12 +1,14 @@
 import { Link } from '@inertiajs/react';
 import SiteLayout from '@/layout/SiteLayout';
 import HeroV3 from '@/components/home-v3/HeroV3';
-import VisitsV3 from '@/components/home-v3/VisitsV3';
-import DepartmentExplorerV3 from '@/components/home-v3/DepartmentExplorerV3';
-import ServicesV3 from '@/components/home-v3/ServicesV3';
-import DoctorsV3 from '@/components/home-v3/DoctorsV3';
-import NewsV3 from '@/components/home-v3/NewsV3';
-import ContactV3 from '@/components/home-v3/ContactV3';
+import DepartmentIndex from '@/components/home/DepartmentIndex';
+import ServiceIndex from '@/components/home/ServiceIndex';
+import AnniversaryStory from '@/components/home/AnniversaryStory';
+import DoctorsEditorial from '@/components/home/DoctorsEditorial';
+import WhyUs from '@/components/home/WhyUs';
+import NewsEditorial from '@/components/home/NewsEditorial';
+import ConversionCta from '@/components/home/ConversionCta';
+import LocationPreview from '@/components/home/LocationPreview';
 import type {
     HomeDepartment,
     HomeDoctor,
@@ -29,12 +31,14 @@ export default function HomeV3({ departments, services, doctors, news, specialis
     return (
         <SiteLayout seo={seo}>
             <HeroV3 visits={specialistVisits} news={news} />
-            <DepartmentExplorerV3 departments={departments} />
-            <ServicesV3 services={services} />
-            <VisitsV3 visits={specialistVisits} />
-            <DoctorsV3 doctors={doctors} />
-            <NewsV3 news={news} />
-            <ContactV3 />
+            <DepartmentIndex departments={departments} />
+            <ServiceIndex services={services} />
+            <AnniversaryStory />
+            <DoctorsEditorial doctors={doctors} />
+            <WhyUs />
+            <NewsEditorial news={news} />
+            <ConversionCta />
+            <LocationPreview />
             <p className="border-t border-ink/8 bg-mineral px-4 py-2.5 text-center text-[0.78rem] text-ink-faint">
                 Prijedlog početne (v3) ·{' '}
                 <Link href="/" className="font-semibold text-teal-700 hover:text-teal-900">

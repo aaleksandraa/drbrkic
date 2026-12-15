@@ -57,7 +57,7 @@ export default function HeroV3({ visits, news }: HeroV3Props) {
                             Zakažite pregled
                         </Link>
                         <a
-                            href="#odjeljenja"
+                            href="#usluge"
                             className="inline-flex items-center gap-2 text-[0.92rem] font-semibold text-teal-700 transition-colors hover:text-teal-900"
                         >
                             Naše usluge
