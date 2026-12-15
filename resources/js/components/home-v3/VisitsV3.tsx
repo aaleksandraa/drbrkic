@@ -153,7 +153,7 @@ export default function VisitsV3({ visits }: { visits: SpecialistVisitItem[] }) 
     const [next, ...rest] = visits;
 
     return (
-        <section id="dolasci" aria-labelledby="v3-dolasci" className="scroll-mt-24 bg-white py-14 lg:py-20">
+        <section id="dolasci" aria-labelledby="v3-dolasci" className="scroll-mt-24 bg-mineral py-14 lg:py-20">
             <div className="mx-auto grid max-w-[1360px] gap-8 px-4 sm:px-6 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-14 lg:px-10">
                 <Reveal className="lg:sticky lg:top-28 lg:self-start">
                     <p className="flex items-center gap-2 text-[0.85rem] font-semibold text-teal-700">
@@ -171,7 +171,7 @@ export default function VisitsV3({ visits }: { visits: SpecialistVisitItem[] }) 
                         na recepciju.
                     </p>
 
-                    <div className="mt-6 rounded-[1.5rem] bg-mineral p-5">
+                    <div className="mt-6 rounded-[1.5rem] bg-white p-5">
                         <p className="text-[0.8rem] font-medium text-ink-faint">Zakazivanje termina</p>
                         <a
                             href={phoneHref(settings.phonePrimary)}
@@ -214,7 +214,7 @@ export default function VisitsV3({ visits }: { visits: SpecialistVisitItem[] }) 
                         )}
                     </Reveal>
                 ) : (
-                    <Reveal className="flex flex-col justify-center rounded-[1.75rem] border border-dashed border-ink/15 bg-mineral p-6 sm:p-10">
+                    <Reveal className="flex flex-col justify-center rounded-[1.75rem] border border-dashed border-ink/15 bg-white p-6 sm:p-10">
                         <p className="font-display text-[1.35rem] font-semibold leading-snug text-ink">
                             Trenutno nema najavljenih termina gostujućih specijalista.
                         </p>
