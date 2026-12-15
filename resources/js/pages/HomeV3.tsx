@@ -1,6 +1,7 @@
 import { Link } from '@inertiajs/react';
 import SiteLayout from '@/layout/SiteLayout';
 import HeroV3 from '@/components/home-v3/HeroV3';
+import PatientIntent from '@/components/home/PatientIntent';
 import DepartmentIndex from '@/components/home/DepartmentIndex';
 import ServiceIndex from '@/components/home/ServiceIndex';
 import AnniversaryStory from '@/components/home/AnniversaryStory';
@@ -31,6 +32,7 @@ export default function HomeV3({ departments, services, doctors, news, specialis
     return (
         <SiteLayout seo={seo}>
             <HeroV3 visits={specialistVisits} news={news} />
+            <PatientIntent />
             <DepartmentIndex departments={departments} />
             <ServiceIndex services={services} />
             <AnniversaryStory />
