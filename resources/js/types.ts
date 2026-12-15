@@ -128,6 +128,12 @@ export function isPreparationGuide(value: unknown): value is PreparationGuideDat
     return typeof value === 'object' && value !== null && Array.isArray((value as PreparationGuideData).sections);
 }
 
+export function visitTimeLabel(startTime: string | null, endTime: string | null, separator = ' – '): string | null {
+    if (startTime && endTime) return `${startTime}${separator}${endTime}`;
+    if (startTime) return `od ${startTime}`;
+    return null;
+}
+
 export const telHref = (phone: string) => `tel:+387${phone.replace(/[^0-9]/g, '').replace(/^0/, '')}`;
 
 export function phoneHref(phone: string): string {

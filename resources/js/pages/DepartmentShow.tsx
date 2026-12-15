@@ -6,7 +6,7 @@ import ClinicImage from '@/components/ClinicImage';
 import PhoneIcon from '@/components/PhoneIcon';
 import PreparationGuide from '@/components/PreparationGuide';
 import type { Consultant, Faq, PreparationGuideData, SeoData, SharedProps, SpecialistVisitItem } from '@/types';
-import { priceListHref, telHref } from '@/types';
+import { priceListHref, telHref, visitTimeLabel } from '@/types';
 
 interface DepartmentShowProps {
     department: {
@@ -135,8 +135,8 @@ export default function DepartmentShow({ department, otherDepartments, seo }: De
                                                     <span className="font-display text-[1.05rem] font-semibold text-ink">{visit.doctorName}</span>
                                                 )}
                                                 <span className="mt-0.5 block text-[0.88rem] text-ink-soft">{visit.specialty}</span>
-                                                {visit.startTime && visit.endTime && (
-                                                    <span className="mt-0.5 block text-[0.88rem] tabular-nums text-ink-soft">{visit.startTime} – {visit.endTime}</span>
+                                                {visit.startTime && (
+                                                    <span className="mt-0.5 block text-[0.88rem] tabular-nums text-ink-soft">{visitTimeLabel(visit.startTime, visit.endTime)}</span>
                                                 )}
                                                 {visit.note && <span className="mt-0.5 block text-[0.85rem] text-crimson/90">{visit.note}</span>}
                                             </div>

@@ -3,7 +3,7 @@ import Reveal from '@/components/Reveal';
 import { SectionMeta } from '@/components/Motif';
 import PhoneIcon from '@/components/PhoneIcon';
 import type { SharedProps, SpecialistVisitItem } from '@/types';
-import { telHref } from '@/types';
+import { telHref, visitTimeLabel } from '@/types';
 
 export default function SpecialistSchedule({ visits }: { visits: SpecialistVisitItem[] }) {
     const { settings } = usePage<SharedProps>().props;
@@ -55,8 +55,8 @@ export default function SpecialistSchedule({ visits }: { visits: SpecialistVisit
                                             <p className="text-[0.9rem] text-ink-soft">{visit.specialty}</p>
                                         </div>
                                         <div className="text-[0.9rem] text-ink-soft">
-                                            {visit.startTime && visit.endTime && (
-                                                <p className="tabular-nums">{visit.startTime} – {visit.endTime}</p>
+                                            {visit.startTime && (
+                                                <p className="tabular-nums">{visitTimeLabel(visit.startTime, visit.endTime)}</p>
                                             )}
                                             {visit.note && <p className="mt-0.5 text-crimson/90">{visit.note}</p>}
                                         </div>

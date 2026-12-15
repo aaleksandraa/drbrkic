@@ -26,6 +26,7 @@ class DatabaseSeeder extends Seeder
         $this->seedDoctors($departments, $services);
         $this->seedNews($departments);
         $this->seedSpecialistVisits($departments);
+        $this->call(SpecialistVisitsDecember2026Seeder::class);
 
         User::updateOrCreate(
             ['email' => 'admin@drbrkic.ba'],

@@ -30,7 +30,7 @@ class NewsController extends Controller
 
         $visits = SpecialistVisit::upcoming()
             ->with(['department:id,name,slug', 'news:id,slug,status'])
-            ->limit(6)
+            ->limit(20)
             ->get()
             ->map(fn ($v) => $v->toFrontend());
 

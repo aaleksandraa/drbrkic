@@ -4,7 +4,7 @@ import PageHero from '@/components/PageHero';
 import ClinicImage, { isCustomImagePath } from '@/components/ClinicImage';
 import PhoneIcon from '@/components/PhoneIcon';
 import type { SeoData, SharedProps } from '@/types';
-import { telHref } from '@/types';
+import { telHref, visitTimeLabel } from '@/types';
 
 interface NewsShowProps {
     article: {
@@ -139,8 +139,8 @@ export default function NewsShow({ article, relatedArticles, visit = null, seo }
                                         <dd className="mt-1 font-semibold tabular-nums text-ink">
                                             <time dateTime={visit.dateIso}>{visit.dateLabel}</time>
                                         </dd>
-                                        {visit.startTime && visit.endTime && (
-                                            <dd className="text-[0.9rem] tabular-nums text-ink-soft">{visit.startTime} – {visit.endTime}</dd>
+                                        {visit.startTime && (
+                                            <dd className="text-[0.9rem] tabular-nums text-ink-soft">{visitTimeLabel(visit.startTime, visit.endTime)}</dd>
                                         )}
                                     </div>
                                     {visit.note && (

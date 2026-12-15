@@ -1,7 +1,7 @@
 import { Link, usePage } from '@inertiajs/react';
 import { ArrowRightIcon } from '@/components/home-v2/icons';
 import { countdownLabel, useClinicToday } from '@/components/home-v3/visits';
-import { phoneHref, type SharedProps, type SpecialistVisitItem } from '@/types';
+import { phoneHref, visitTimeLabel, type SharedProps, type SpecialistVisitItem } from '@/types';
 
 const MAX_ROWS = 6;
 
@@ -55,7 +55,7 @@ export default function VisitsTableV3({ visits }: { visits: SpecialistVisitItem[
                                         {visit.doctorName}
                                     </p>
                                     <p className="text-[0.8rem] tabular-nums text-ink-faint sm:text-[0.92rem] sm:text-ink-soft">
-                                        {visit.startTime && visit.endTime ? `${visit.startTime} – ${visit.endTime}` : ''}
+                                        {visitTimeLabel(visit.startTime, visit.endTime)}
                                     </p>
                                 </div>
 

@@ -4,7 +4,7 @@ import SiteLayout from '@/layout/SiteLayout';
 import PageHero from '@/components/PageHero';
 import ClinicImage from '@/components/ClinicImage';
 import type { SeoData, SharedProps, SpecialistVisitItem } from '@/types';
-import { telHref } from '@/types';
+import { telHref, visitTimeLabel } from '@/types';
 
 interface Article {
     title: string;
@@ -70,7 +70,7 @@ export default function NewsIndex({ articles, categories, specialistVisits, seo 
                                             <span className="block font-display font-semibold text-ink">{visit.doctorName}</span>
                                             <span className="block text-[0.85rem] text-ink-soft">
                                                 {visit.specialty}
-                                                {visit.startTime && visit.endTime ? ` · ${visit.startTime}–${visit.endTime}` : ''}
+                                                {visit.startTime ? ` · ${visitTimeLabel(visit.startTime, visit.endTime, '–')}` : ''}
                                             </span>
                                             {visit.note && <span className="block text-[0.82rem] text-crimson/90">{visit.note}</span>}
                                         </span>

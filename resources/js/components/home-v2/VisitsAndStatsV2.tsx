@@ -1,7 +1,7 @@
 import { Link, usePage } from '@inertiajs/react';
 import Reveal from '@/components/Reveal';
 import type { SharedProps, SpecialistVisitItem } from '@/types';
-import { telHref } from '@/types';
+import { telHref, visitTimeLabel } from '@/types';
 import {
     DepartmentsIcon,
     PatientsIcon,
@@ -67,10 +67,10 @@ export default function VisitsAndStatsV2({ visits }: { visits: SpecialistVisitIt
                                         )}
                                         <p className="mt-0.5 text-[0.88rem] text-ink-soft">
                                             {visit.specialty}
-                                            {visit.startTime && visit.endTime && (
+                                            {visit.startTime && (
                                                 <span className="tabular-nums">
                                                     {' '}
-                                                    · {visit.startTime}–{visit.endTime}
+                                                    · {visitTimeLabel(visit.startTime, visit.endTime, '–')}
                                                 </span>
                                             )}
                                         </p>

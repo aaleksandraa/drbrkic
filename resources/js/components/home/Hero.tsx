@@ -1,7 +1,7 @@
 import { Link, usePage } from '@inertiajs/react';
 import ClinicImage from '@/components/ClinicImage';
 import type { HomeNewsArticle, SharedProps, SpecialistVisitItem } from '@/types';
-import { telHref } from '@/types';
+import { telHref, visitTimeLabel } from '@/types';
 
 interface HeroProps {
     visits: SpecialistVisitItem[];
@@ -95,9 +95,9 @@ function VisitsBar({ visits, phone }: { visits: SpecialistVisitItem[]; phone: st
                                     {visit.doctorName}
                                     {visit.specialty ? ` · ${visit.specialty}` : ''}
                                 </span>
-                                {visit.startTime && visit.endTime && (
+                                {visit.startTime && (
                                     <span className="text-[0.9rem] tabular-nums text-white/75">
-                                        {visit.startTime}–{visit.endTime}
+                                        {visitTimeLabel(visit.startTime, visit.endTime, '–')}
                                     </span>
                                 )}
                             </>
