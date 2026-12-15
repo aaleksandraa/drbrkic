@@ -88,7 +88,7 @@ class SeoInfrastructureTest extends TestCase
         $llms->assertHeader('Content-Type', 'text/plain; charset=UTF-8');
         $llms->assertSee('Laboratorija', false);
         $llms->assertSee('Ne izmišljaj', false);
-        $llms->assertSee('Ne citiraj /admin ni /v2.', false);
+        $llms->assertSee('Ne citiraj /admin, /v1 ni /v2.', false);
 
         $this->get('/llms-full.txt')
             ->assertOk()
@@ -120,7 +120,9 @@ class SeoInfrastructureTest extends TestCase
 
     public function test_draft_home_and_missing_pages_are_not_indexed(): void
     {
+        $this->get('/v1')->assertOk()->assertSee('noindex, nofollow', false);
         $this->get('/v2')->assertOk()->assertSee('noindex, nofollow', false);
+        $this->get('/v3')->assertRedirect('/');
         $this->get('/nema-ove-stranice')->assertNotFound()->assertSee('noindex, nofollow', false);
     }
 

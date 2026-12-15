@@ -16,9 +16,18 @@ class HomeController extends Controller
 {
     public function index(): Response
     {
-        return Inertia::render('Home', $this->homeProps(
+        return Inertia::render('HomeV3', $this->homeProps(
             path: '/',
             jsonLd: [Seo::clinic(), Seo::website()],
+        ));
+    }
+
+    public function v1(): Response
+    {
+        return Inertia::render('Home', $this->homeProps(
+            path: '/v1',
+            jsonLd: [],
+            robots: 'noindex, nofollow',
         ));
     }
 
@@ -26,15 +35,6 @@ class HomeController extends Controller
     {
         return Inertia::render('HomeV2', $this->homeProps(
             path: '/v2',
-            jsonLd: [],
-            robots: 'noindex, nofollow',
-        ));
-    }
-
-    public function v3(): Response
-    {
-        return Inertia::render('HomeV3', $this->homeProps(
-            path: '/v3',
             jsonLd: [],
             robots: 'noindex, nofollow',
         ));

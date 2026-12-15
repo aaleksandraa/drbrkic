@@ -125,7 +125,7 @@ export default function SeoSettings({ channels, links, seo }: SeoSettingsProps) 
                     <section className="mt-8 border border-ink/10 bg-paper p-5 sm:p-8">
                         <h2 className="font-display text-xl font-bold text-ink">Mapa i AI</h2>
                         <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-soft">
-                            Sitemap, robots.txt i llms.txt se grade iz objavljenog sadržaja. /admin i /v2 nisu u mapi i nisu za indeksiranje. AI crawleri smiju čitati javne stranice.
+                            Sitemap, robots.txt i llms.txt se grade iz objavljenog sadržaja. /admin, /v1 i /v2 nisu u mapi i nisu za indeksiranje. AI crawleri smiju čitati javne stranice.
                         </p>
                         <ul className="mt-6 space-y-3">
                             <li><Resource label="Sitemap" href={links.sitemap} /></li>

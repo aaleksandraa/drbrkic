@@ -1,4 +1,3 @@
-import { Link } from '@inertiajs/react';
 import SiteLayout from '@/layout/SiteLayout';
 import HeroV3 from '@/components/home-v3/HeroV3';
 import PatientIntent from '@/components/home/PatientIntent';
@@ -41,16 +40,6 @@ export default function HomeV3({ departments, services, doctors, news, specialis
             <NewsEditorial news={news} />
             <ConversionCta />
             <LocationPreview />
-            <p className="border-t border-ink/8 bg-mineral px-4 py-2.5 text-center text-[0.78rem] text-ink-faint">
-                Prijedlog početne (v3) ·{' '}
-                <Link href="/" className="font-semibold text-teal-700 hover:text-teal-900">
-                    trenutna verzija
-                </Link>
-                {' · '}
-                <Link href="/v2" className="font-semibold text-teal-700 hover:text-teal-900">
-                    v2
-                </Link>
-            </p>
         </SiteLayout>
     );
 }

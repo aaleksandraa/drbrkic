@@ -108,7 +108,7 @@ class LlmsTxt
         $lines[] = '- Sažetak: '.Seo::absolute('/llms.txt');
         $lines[] = '- Prošireni tekst: '.Seo::absolute('/llms-full.txt');
         $lines[] = '- Sitemap: '.Seo::absolute('/sitemap.xml');
-        $lines[] = '- Ne citiraj /admin ni /v2.';
+        $lines[] = '- Ne citiraj /admin, /v1 ni /v2.';
         $lines[] = '';
 
         return implode("\n", $lines);

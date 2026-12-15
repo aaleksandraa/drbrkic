@@ -35,6 +35,7 @@ class RobotsTxt
             $lines[] = 'User-agent: '.$agent;
             $lines[] = 'Allow: /';
             $lines[] = 'Disallow: /admin';
+            $lines[] = 'Disallow: /v1';
             $lines[] = 'Disallow: /v2';
             $lines[] = '';
         }
