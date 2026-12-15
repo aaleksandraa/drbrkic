@@ -26,16 +26,14 @@ export default function Footer() {
             <div className="relative mx-auto max-w-[1360px] px-4 pt-12 pb-[calc(5.75rem+env(safe-area-inset-bottom))] sm:px-6 lg:px-10 lg:py-16">
                 <div className="grid gap-10 text-center lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:gap-12 lg:text-left">
                     <div className="flex flex-col items-center lg:items-start">
-                        <div className="inline-block bg-white p-3">
-                            <img
-                                src="/images/logo-dr-brkic.png"
-                                alt="ZU Dr Brkić – zdravstvena ustanova Doboj"
-                                width={1024}
-                                height={323}
-                                loading="lazy"
-                                className="h-9 w-auto"
-                            />
-                        </div>
+                        <img
+                            src="/images/logo-dr-brkic-light.png"
+                            alt="ZU Dr Brkić – zdravstvena ustanova Doboj"
+                            width={640}
+                            height={208}
+                            loading="lazy"
+                            className="h-12 w-auto"
+                        />
                         <p className="mt-5 max-w-xs text-[0.95rem] leading-relaxed">
                             Savremeni dijagnostički i specijalistički centar u Doboju. Više medicinskih usluga
                             na jednom mjestu.
