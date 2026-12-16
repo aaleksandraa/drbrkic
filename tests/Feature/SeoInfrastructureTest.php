@@ -106,6 +106,8 @@ class SeoInfrastructureTest extends TestCase
         $response->assertSee('WebSite', false);
         $response->assertSee('/llms.txt', false);
         $response->assertDontSee('googletagmanager.com/gtag/js', false);
+        $response->assertSee('Vaš izbor o kolačićima', false);
+        $response->assertSee('Odbij neobavezne', false);
     }
 
     public function test_privacy_policy_page_is_public(): void

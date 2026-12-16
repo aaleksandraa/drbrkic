@@ -4,6 +4,12 @@ import { telHref } from '@/types';
 import { ModuleMark } from '@/components/Motif';
 import SocialIcons from '@/components/SocialIcons';
 
+declare global {
+    interface Window {
+        drbrkicCookies?: { open: () => void };
+    }
+}
+
 export default function Footer() {
     const { settings, nav } = usePage<SharedProps>().props;
     const year = new Date().getFullYear();
@@ -107,6 +113,16 @@ export default function Footer() {
                         <Link href="/politika-privatnosti" prefetch className="transition-colors hover:text-white">
                             Politika privatnosti
                         </Link>
+                        <span aria-hidden="true" className="text-white/25">
+                            ·
+                        </span>
+                        <button
+                            type="button"
+                            onClick={() => window.drbrkicCookies?.open()}
+                            className="transition-colors hover:text-white"
+                        >
+                            Postavke kolačića
+                        </button>
                         <span aria-hidden="true" className="text-white/25">
                             ·
                         </span>

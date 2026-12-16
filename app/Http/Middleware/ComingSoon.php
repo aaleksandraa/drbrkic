@@ -27,7 +27,16 @@ class ComingSoon
 
     private function allowsThrough(Request $request): bool
     {
-        if ($request->is('up', 'admin', 'admin/*', 'coming-soon', 'coming-soon/*', 'build/*')) {
+        if ($request->is(
+            'up',
+            'admin',
+            'admin/*',
+            'coming-soon',
+            'coming-soon/*',
+            'build/*',
+            'politika-privatnosti',
+            'dokumenti/*',
+        )) {
             return true;
         }
 

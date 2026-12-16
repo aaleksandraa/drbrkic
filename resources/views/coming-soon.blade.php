@@ -215,5 +215,6 @@
 </div>
 </main>
 <script src="{{ asset('coming-soon/landing.js') }}?v=4"></script>
+@include('partials.cookie-consent')
 </body>
 </html>

@@ -5,6 +5,7 @@ import {
     privacyDataCategories,
     privacyDisclosureCases,
     privacyLegalBases,
+    privacyCookies,
     privacyPolicyIntro,
     privacyPolicyPdfHref,
     privacyProcessingPurposes,
@@ -171,7 +172,25 @@ export default function PrivacyPolicy({ seo, pageHero }: { seo: SeoData; pageHer
                         </p>
                     </Section>
 
-                    <Section id="otkrivanje" number="07" title="Zakonski osnov otkrivanja ličnih podataka">
+                    <Section id="kolacici" number="07" title="Kolačići">
+                        <p>{privacyCookies.intro}</p>
+                        <p>
+                            <strong className="font-semibold text-ink">Neophodni.</strong> {privacyCookies.necessary}
+                        </p>
+                        <p>
+                            <strong className="font-semibold text-ink">Analitika.</strong> {privacyCookies.analytics}
+                        </p>
+                        <p>
+                            Pravni osnov za analitiku je vaša saglasnost. Zahtjev za povlačenje saglasnosti ili druga
+                            prava možete uputiti službeniku za zaštitu podataka na{' '}
+                            <a href="mailto:dpo@drbrkic.ba" className="font-semibold text-teal-700 hover:text-teal-900">
+                                dpo@drbrkic.ba
+                            </a>
+                            .
+                        </p>
+                    </Section>
+
+                    <Section id="otkrivanje" number="08" title="Zakonski osnov otkrivanja ličnih podataka">
                         <p>
                             Vaši podaci mogu biti otkriveni trećoj strani, odnosno sudu, tužilaštvu i policijskoj ili
                             bezbjednosnoj agenciji samo u sljedećim slučajevima:
