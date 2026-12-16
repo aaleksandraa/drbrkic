@@ -29,13 +29,18 @@ class DatabaseSeeder extends Seeder
         $this->seedSpecialistVisits($departments);
         $this->call(SpecialistVisitsDecember2026Seeder::class);
 
-        User::updateOrCreate(
-            ['email' => 'admin@drbrkic.ba'],
-            [
+        if (! User::where('email', 'admin@drbrkic.ba')->exists()) {
+            $password = env('ADMIN_PASSWORD');
+            if (! is_string($password) || strlen($password) < 12 || $password === 'password') {
+                throw new \RuntimeException('ADMIN_PASSWORD mora biti jaka lozinka prije prvog seeda.');
+            }
+
+            User::create([
                 'name' => 'Administrator',
-                'password' => env('ADMIN_PASSWORD', 'password'),
-            ],
-        );
+                'email' => 'admin@drbrkic.ba',
+                'password' => $password,
+            ]);
+        }
 
         $this->command?->info(sprintf(
             'Sadržaj u bazi: %d odjeljenja, %d usluga, %d doktora, %d vijesti.',

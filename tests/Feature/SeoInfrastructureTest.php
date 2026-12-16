@@ -108,6 +108,9 @@ class SeoInfrastructureTest extends TestCase
         $response->assertDontSee('googletagmanager.com/gtag/js', false);
         $response->assertSee('Vaš izbor o kolačićima', false);
         $response->assertSee('Odbij neobavezne', false);
+        $response->assertHeader('X-Content-Type-Options', 'nosniff');
+        $response->assertHeader('X-Frame-Options', 'SAMEORIGIN');
+        $response->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     }
 
     public function test_privacy_policy_page_is_public(): void
