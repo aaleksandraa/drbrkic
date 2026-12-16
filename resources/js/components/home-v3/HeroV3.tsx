@@ -14,8 +14,8 @@ export default function HeroV3({ visits, news }: HeroV3Props) {
 
     return (
         <section aria-labelledby="v3-naslov" className="bg-white">
-            <div className="relative isolate overflow-hidden lg:flex lg:min-h-[34rem] lg:items-center xl:min-h-[38rem]">
-                <div className="relative lg:absolute lg:inset-y-0 lg:right-0 lg:-z-20 lg:flex lg:w-[72%] lg:items-end lg:justify-center">
+            <div className="relative isolate overflow-x-clip lg:flex lg:min-h-[34rem] lg:items-center lg:overflow-visible xl:min-h-[38rem]">
+                <div className="relative lg:absolute lg:inset-y-0 lg:right-0 lg:-z-20 lg:w-[72%]">
                     <picture className="pointer-events-none block w-full lg:absolute lg:inset-0">
                         <source
                             type="image/webp"
@@ -33,11 +33,16 @@ export default function HeroV3({ visits, news }: HeroV3Props) {
                             className="aspect-[16/10] w-full object-cover object-[65%_center] [mask-image:linear-gradient(to_bottom,black_72%,transparent)] lg:aspect-auto lg:h-full lg:object-[center_60%] lg:[mask-image:none]"
                         />
                     </picture>
-                    <div className="pointer-events-none absolute inset-x-0 bottom-2 z-10 flex justify-center px-4 sm:bottom-3 lg:bottom-6">
-                        <AnniversaryBadge
-                            size="sm"
-                            className="pointer-events-auto drop-shadow-[0_8px_24px_rgba(8,33,30,0.45)]"
-                        />
+                    <div
+                        className="pointer-events-none absolute inset-0 z-10 lg:hidden"
+                        aria-hidden="true"
+                    >
+                        <div className="absolute left-[5%] top-[13%] w-[38%] max-w-[6.5rem] sm:max-w-[7rem]">
+                            <AnniversaryBadge
+                                size="sm"
+                                className="pointer-events-auto drop-shadow-[0_10px_28px_rgba(8,33,30,0.5)]"
+                            />
+                        </div>
                     </div>
                 </div>
                 <div
@@ -87,10 +92,19 @@ export default function HeroV3({ visits, news }: HeroV3Props) {
                     </div>
                 </div>
 
+                <div
+                    className="pointer-events-none absolute bottom-0 left-1/2 z-30 hidden max-w-[10.5rem] -translate-x-1/2 translate-y-[48%] lg:block"
+                    aria-hidden="true"
+                >
+                    <AnniversaryBadge
+                        size="sm"
+                        className="pointer-events-auto max-w-[10.5rem] drop-shadow-[0_10px_28px_rgba(8,33,30,0.5)]"
+                    />
+                </div>
             </div>
 
             {article && (
-                <div className="bg-teal-800">
+                <div className="relative z-20 bg-teal-800">
                     <Link
                         href={`/novosti/${article.slug}`}
                         className="group mx-auto flex max-w-[1360px] items-center gap-3 px-4 py-3.5 sm:gap-4 sm:px-6 sm:py-4 lg:px-10"

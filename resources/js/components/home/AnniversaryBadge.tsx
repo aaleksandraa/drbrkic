@@ -35,7 +35,7 @@ interface AnniversaryBadgeProps {
 
 const sizeClasses = {
     default: 'w-full max-w-[min(100%,22rem)] sm:max-w-sm lg:max-w-md lg:mx-0',
-    sm: 'w-full max-w-[6.75rem] sm:max-w-[7.5rem] lg:max-w-[8.25rem]',
+    sm: 'w-full max-w-[6.75rem] sm:max-w-[7.5rem]',
 } as const;
 
 export default function AnniversaryBadge({
