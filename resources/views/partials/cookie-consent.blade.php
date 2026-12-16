@@ -1,11 +1,29 @@
 <div id="ck" class="ck" hidden>
     <div class="ck-dialog" role="dialog" aria-modal="true" aria-labelledby="ck-title" aria-describedby="ck-text">
-        <p class="ck-kicker">Kolačići</p>
-        <h2 id="ck-title">Vaš izbor o kolačićima</h2>
-        <p id="ck-text">
-            ZU SC „Dr Brkić“ koristi kolačiće u skladu sa Zakonom o zaštiti ličnih podataka Bosne i Hercegovine.
-            Neophodni kolačići drže stranicu u radu. Analitika se uključuje samo ako je prihvatite, a saglasnost možete povući u svakom trenutku.
-        </p>
+        <div class="ck-main">
+            <div class="ck-copy">
+                <p class="ck-kicker">Kolačići</p>
+                <h2 id="ck-title">Vaš izbor o kolačićima</h2>
+                <p id="ck-text">
+                    ZU SC „Dr Brkić“ koristi kolačiće u skladu sa Zakonom o zaštiti ličnih podataka Bosne i Hercegovine.
+                    Neophodni kolačići drže stranicu u radu. Analitika se uključuje samo ako je prihvatite, a saglasnost možete povući u svakom trenutku.
+                </p>
+                <p class="ck-links">
+                    <a href="/politika-privatnosti#kolacici">Politika privatnosti</a>
+                    <span aria-hidden="true">·</span>
+                    <a href="mailto:dpo@drbrkic.ba">dpo@drbrkic.ba</a>
+                </p>
+            </div>
+            <div class="ck-side">
+                <div class="ck-actions">
+                    <button type="button" id="ck-deny">Odbij neobavezne</button>
+                    <button type="button" id="ck-accept" class="ck-primary">Prihvati sve</button>
+                </div>
+                <button type="button" id="ck-settings-toggle" class="ck-text">Podesi</button>
+                <button type="button" id="ck-save" class="ck-save" hidden>Sačuvaj izbor</button>
+                <button type="button" id="ck-close" class="ck-text" hidden>Zatvori</button>
+            </div>
+        </div>
         <div id="ck-settings" class="ck-settings" hidden>
             <label class="ck-row">
                 <input type="checkbox" checked disabled>
@@ -22,18 +40,6 @@
                 </span>
             </label>
         </div>
-        <p class="ck-links">
-            <a href="/politika-privatnosti#kolacici">Politika privatnosti</a>
-            <span aria-hidden="true">·</span>
-            <a href="mailto:dpo@drbrkic.ba">dpo@drbrkic.ba</a>
-        </p>
-        <div class="ck-actions">
-            <button type="button" id="ck-deny">Odbij neobavezne</button>
-            <button type="button" id="ck-accept" class="ck-primary">Prihvati sve</button>
-        </div>
-        <button type="button" id="ck-settings-toggle" class="ck-text">Podesi</button>
-        <button type="button" id="ck-save" class="ck-save" hidden>Sačuvaj izbor</button>
-        <button type="button" id="ck-close" class="ck-text" hidden>Zatvori</button>
     </div>
 </div>
 <style>
@@ -56,11 +62,25 @@
     .ck-primary, .ck-save { border: 0; background: #0a7a72; color: #fff; }
     .ck-text, .ck-save { display: block; width: 100%; margin-top: 0.45rem; }
     .ck-text { border: 0; background: transparent; color: #0a7a72; font: inherit; font-size: 0.9rem; font-weight: 600; min-height: 2.5rem; cursor: pointer; }
-    @media (min-width: 720px) {
-        .ck { place-items: center; padding: 1.5rem; }
+    @media (max-width: 839px) {
+        .ck-dialog { display: flex; flex-direction: column; }
+        .ck-main { display: contents; }
+        .ck-copy { order: 1; }
+        .ck-settings { order: 2; }
+        .ck-side { order: 3; }
     }
     @media (max-width: 420px) {
         .ck-actions { grid-template-columns: 1fr; }
+    }
+    @media (min-width: 840px) {
+        .ck { place-items: end stretch; padding: 0; background: rgba(8, 28, 26, 0.28); }
+        .ck-dialog { width: 100%; max-width: none; max-height: 70dvh; border-radius: 0; padding: 1.15rem 2rem 1rem; box-shadow: 0 -12px 40px rgba(8, 33, 30, 0.16); }
+        .ck-main { display: flex; align-items: center; justify-content: space-between; gap: 2.5rem; }
+        .ck-copy { flex: 1; min-width: 0; }
+        .ck-side { flex: 0 0 22rem; }
+        .ck-dialog h2 { font-size: 1.2rem; }
+        #ck-text { margin-top: 0.4rem; }
+        .ck-settings { grid-template-columns: 1fr 1fr; margin-top: 0.9rem; }
     }
 </style>
 <script>
