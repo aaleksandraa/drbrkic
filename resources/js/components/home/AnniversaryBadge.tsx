@@ -30,9 +30,19 @@ interface AnniversaryBadgeProps {
     className?: string;
     /** 0–20; animira se kad uđe u viewport */
     animateCount?: boolean;
+    size?: 'default' | 'sm';
 }
 
-export default function AnniversaryBadge({ className = '', animateCount = true }: AnniversaryBadgeProps) {
+const sizeClasses = {
+    default: 'w-full max-w-[min(100%,22rem)] sm:max-w-sm lg:max-w-md lg:mx-0',
+    sm: 'w-full max-w-[6.75rem] sm:max-w-[7.5rem] lg:max-w-[8.25rem]',
+} as const;
+
+export default function AnniversaryBadge({
+    className = '',
+    animateCount = true,
+    size = 'default',
+}: AnniversaryBadgeProps) {
     const uid = useId().replace(/:/g, '');
     const wrapRef = useRef<HTMLDivElement>(null);
     const tiltRef = useRef<HTMLDivElement>(null);
@@ -203,7 +213,7 @@ export default function AnniversaryBadge({ className = '', animateCount = true }
     return (
         <div
             ref={wrapRef}
-            className={`relative mx-auto w-full max-w-[min(100%,22rem)] sm:max-w-sm lg:max-w-md lg:mx-0 ${className}`}
+            className={`relative mx-auto ${sizeClasses[size]} ${className}`}
             style={{ aspectRatio: '1037 / 1121' }}
             onPointerMove={onPointerMove}
             onPointerLeave={onPointerLeave}
