@@ -36,7 +36,7 @@ export default function VisitsTableV3({ visits }: { visits: SpecialistVisitItem[
                         return (
                             <li
                                 key={`${visit.doctorName}-${visit.date}`}
-                                className="grid grid-cols-[4.75rem_minmax(0,1fr)_auto] items-center gap-x-3 border-b border-ink/10 py-2.5 last:border-b-0 sm:grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)_auto_auto] sm:gap-x-8"
+                                className="grid grid-cols-[4.75rem_minmax(0,1fr)_auto] items-center gap-x-3 border-b border-ink/10 py-2.5 last:border-b-0 sm:grid-cols-[10rem_minmax(0,1.15fr)_minmax(0,1fr)_7rem_auto] sm:gap-x-8"
                             >
                                 <time dateTime={visit.date} className="flex flex-col text-[0.92rem] font-semibold tabular-nums text-teal-700 sm:flex-row sm:items-center sm:gap-2 sm:whitespace-nowrap sm:text-[0.98rem]">
                                     {shortDate(visit)}
@@ -54,7 +54,7 @@ export default function VisitsTableV3({ visits }: { visits: SpecialistVisitItem[
                                     <p className="truncate text-[0.82rem] text-ink-soft sm:text-[0.92rem]">
                                         {visit.doctorName}
                                     </p>
-                                    <p className="text-[0.8rem] tabular-nums text-ink-faint sm:text-[0.92rem] sm:text-ink-soft">
+                                    <p className="text-[0.8rem] tabular-nums text-ink-faint sm:whitespace-nowrap sm:text-[0.92rem] sm:text-ink-soft">
                                         {visitTimeLabel(visit.startTime, visit.endTime)}
                                     </p>
                                 </div>
