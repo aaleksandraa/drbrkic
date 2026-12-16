@@ -36,9 +36,9 @@ export default function VisitsTableV3({ visits }: { visits: SpecialistVisitItem[
                         return (
                             <li
                                 key={`${visit.doctorName}-${visit.date}`}
-                                className="grid grid-cols-[4.75rem_minmax(0,1fr)_auto] items-center gap-x-3 border-b border-ink/10 py-2.5 last:border-b-0 sm:grid-cols-[7rem_minmax(0,1fr)_minmax(0,1fr)_8.5rem_auto] sm:gap-x-6"
+                                className="grid grid-cols-[4.75rem_minmax(0,1fr)_auto] items-center gap-x-3 border-b border-ink/10 py-2.5 last:border-b-0 sm:grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)_auto_auto] sm:gap-x-8"
                             >
-                                <time dateTime={visit.date} className="flex flex-col text-[0.92rem] font-semibold tabular-nums text-teal-700 sm:flex-row sm:items-center sm:gap-2 sm:text-[0.98rem]">
+                                <time dateTime={visit.date} className="flex flex-col text-[0.92rem] font-semibold tabular-nums text-teal-700 sm:flex-row sm:items-center sm:gap-2 sm:whitespace-nowrap sm:text-[0.98rem]">
                                     {shortDate(visit)}
                                     {soon && (
                                         <span className="w-fit rounded-full bg-crimson/10 px-1.5 py-px text-[0.66rem] font-semibold text-crimson">
