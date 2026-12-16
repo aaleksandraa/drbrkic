@@ -18,68 +18,143 @@
         html, body { margin: 0; min-height: 100%; }
         body {
             min-height: 100dvh;
-            background: #f4f7f6;
             color: #14312e;
             font-family: Montserrat, system-ui, sans-serif;
+            background:
+                radial-gradient(ellipse 70% 45% at 8% 0%, rgba(12, 149, 146, 0.16), transparent 55%),
+                radial-gradient(ellipse 55% 40% at 100% 100%, rgba(10, 122, 114, 0.12), transparent 50%),
+                #f3f6f5;
         }
         .gate {
             min-height: 100dvh;
+            min-height: 100svh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding:
+                max(1rem, env(safe-area-inset-top))
+                max(1rem, env(safe-area-inset-right))
+                max(1rem, env(safe-area-inset-bottom))
+                max(1rem, env(safe-area-inset-left));
+        }
+        .panel {
+            width: min(58rem, 100%);
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            gap: 1.75rem;
-            padding: 2.5rem 1.25rem 3rem;
+            gap: clamp(1.25rem, 3vh, 2.25rem);
+            padding: clamp(1.25rem, 3vw, 2.75rem);
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            border-radius: clamp(1.25rem, 2.5vw, 2rem);
+            background: rgba(255, 255, 255, 0.78);
+            box-shadow: 0 24px 70px rgba(8, 40, 36, 0.08);
+            backdrop-filter: blur(18px);
+        }
+        .stage {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: clamp(0.85rem, 2.4vh, 1.75rem);
         }
         .gate-logo {
-            width: min(16rem, 72vw);
+            width: min(18rem, 78vw);
             height: auto;
         }
-        #landing-frame { width: min(16.5rem, 70vw); }
-        .landing-badge-wrap { width: 100%; }
+        .landing-badge-wrap {
+            width: clamp(9.5rem, 46vw, 15.5rem);
+            width: clamp(9.5rem, min(46vw, 34vh), 16.5rem);
+        }
         #badge { display: block; width: 100%; height: auto; }
         form {
-            width: min(22rem, 100%);
+            width: min(26rem, 100%);
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+        label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #3d6b66;
+        }
+        .field {
             display: flex;
             flex-direction: column;
             gap: 0.65rem;
         }
-        label {
-            font-size: 0.78rem;
-            font-weight: 600;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            color: #3d6b66;
-        }
         input {
             width: 100%;
-            border: 1px solid #c5d5d2;
+            min-height: 3.15rem;
+            border: 1px solid #d5e2df;
             background: #fff;
-            border-radius: 0.65rem;
-            padding: 0.85rem 1rem;
+            border-radius: 999px;
+            padding: 0.85rem 1.15rem;
             font: inherit;
             font-size: 1rem;
+            color: #14312e;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
         }
-        input:focus { outline: 2px solid #0a8784; border-color: transparent; }
+        input:focus {
+            outline: none;
+            border-color: #0a8784;
+            box-shadow: 0 0 0 4px rgba(10, 135, 132, 0.16);
+        }
         button {
+            min-height: 3.15rem;
             border: 0;
-            border-radius: 0.65rem;
+            border-radius: 999px;
             background: #0a7a72;
             color: #fff;
             font: inherit;
+            font-size: 0.98rem;
             font-weight: 600;
-            padding: 0.85rem 1rem;
+            padding: 0.85rem 1.35rem;
             cursor: pointer;
+            transition: background 0.15s ease, transform 0.15s ease;
         }
         button:hover { background: #08645e; }
-        .error { margin: 0; color: #9f2d2d; font-size: 0.9rem; }
+        button:active { transform: translateY(1px); }
+        .error { margin: 0; color: #9f2d2d; font-size: 0.9rem; text-align: center; }
+        @media (min-width: 640px) {
+            .field { flex-direction: row; align-items: center; }
+            input { flex: 1; }
+            button { flex: 0 0 auto; padding-inline: 1.6rem; }
+        }
+        @media (min-width: 840px) {
+            .stage {
+                flex-direction: row;
+                justify-content: center;
+                gap: clamp(2rem, 5vw, 4.5rem);
+            }
+            .gate-logo { width: min(22rem, 34vw); }
+            .landing-badge-wrap { width: clamp(13rem, 24vw, 17.5rem); }
+        }
+        @media (max-height: 740px) and (orientation: landscape) {
+            .gate { align-items: center; }
+            .panel {
+                flex-direction: row;
+                align-items: center;
+                justify-content: center;
+                gap: 1.5rem;
+                padding: 1rem 1.25rem;
+            }
+            .stage { width: auto; flex-direction: row; gap: 1.25rem; }
+            .gate-logo { width: min(13rem, 28vw); }
+            .landing-badge-wrap { width: min(8.75rem, 30vh); }
+            form { width: min(16rem, 32vw); }
+            .field { flex-direction: column; }
+        }
     </style>
 </head>
 <body>
-<div class="gate" id="landing-frame">
+<main class="gate">
+<div class="panel">
+<div class="stage">
     <img class="gate-logo" src="{{ asset('images/logo-dr-brkic.png') }}" width="505" height="305" alt="ZU SC Dr Brkić">
 
-    <div class="landing-badge-wrap">
+    <div id="landing-frame" class="landing-badge-wrap">
         <svg id="badge" viewBox="0 0 1037 1121" role="img" aria-label="20 godina">
             <defs>
                 <radialGradient id="discGrad" cx="66%" cy="28%" r="85%">
@@ -124,17 +199,21 @@
             </g>
         </svg>
     </div>
+</div>
 
     <form method="post" action="{{ route('coming-soon.unlock') }}">
         @csrf
         <label for="lozinka">Lozinka</label>
-        <input id="lozinka" name="password" type="password" autocomplete="current-password" required>
+        <div class="field">
+            <input id="lozinka" name="password" type="password" autocomplete="current-password" placeholder="Unesite lozinku" required>
+            <button type="submit">Pristup</button>
+        </div>
         @if (!empty($error ?? null))
-            <p class="error">{{ $error }}</p>
+            <p class="error" role="alert">{{ $error }}</p>
         @endif
-        <button type="submit">Pristup</button>
     </form>
 </div>
-<script src="{{ asset('coming-soon/landing.js') }}?v=3"></script>
+</main>
+<script src="{{ asset('coming-soon/landing.js') }}?v=4"></script>
 </body>
 </html>
