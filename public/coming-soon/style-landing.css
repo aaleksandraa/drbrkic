@@ -1,0 +1,89 @@
+/* Coming soon — kanonski kadar 9:16 (1080×1920), centriran i skaliran u viewport */
+html.coming-soon-916,
+html.coming-soon-916 body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0d1b1f;
+  touch-action: manipulation;
+}
+
+html.coming-soon-916 body {
+  min-height: 100dvh;
+  min-height: 100svh;
+  padding:
+    env(safe-area-inset-top, 0)
+    env(safe-area-inset-right, 0)
+    env(safe-area-inset-bottom, 0)
+    env(safe-area-inset-left, 0);
+}
+
+html.coming-soon-916 #stage {
+  will-change: transform;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.42);
+}
+
+/* Uvijek portrait / 9:16 sloj (ne ovisi o uskoj širini ekrana) */
+html.coming-soon-916 #stage {
+  width: 1080px;
+  height: 1920px;
+}
+
+html.coming-soon-916 #bgWrap,
+html.coming-soon-916 #bg {
+  width: 1080px;
+  height: 1920px;
+}
+
+html.coming-soon-916 #bg {
+  clip-path: inset(0 0 40% 0);
+}
+
+html.coming-soon-916 #bg img {
+  width: 1940px;
+  height: 1091px;
+  max-width: none;
+  position: absolute;
+  left: 50%;
+  top: 1080px;
+  transform: translate(-54%, -74%);
+  transform-origin: center center;
+  clip-path: inset(0 0 40% 0);
+}
+
+html.coming-soon-916 #sun {
+  background:
+    radial-gradient(circle at 820px 200px, rgba(255, 250, 230, 0.7) 0, rgba(255, 250, 230, 0) 480px),
+    radial-gradient(circle at 540px 920px, rgba(255, 255, 255, 0.28) 0, rgba(255, 255, 255, 0) 380px);
+}
+
+html.coming-soon-916 #birds,
+html.coming-soon-916 #waveSvg,
+html.coming-soon-916 #fx {
+  width: 1080px;
+  height: 1920px;
+}
+
+html.coming-soon-916 #logoWrap {
+  width: 1080px;
+  height: 1920px;
+}
+
+html.coming-soon-916 #logo {
+  left: 287px;
+  top: 88px;
+  width: 505px;
+  height: 305px;
+}
+
+html.coming-soon-916 #badgeTilt {
+  left: 262px;
+  top: 418px;
+  width: 556px;
+  height: 601px;
+}
+
+html.coming-soon-916 #waveText {
+  max-width: 92%;
+  text-align: center;
+}

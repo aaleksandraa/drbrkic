@@ -2,7 +2,9 @@
   const $ = (s) => document.querySelector(s);
   const params = new URLSearchParams(location.search);
   const isPortrait =
-    document.body.classList.contains("portrait") || params.get("format") === "916";
+    document.body.classList.contains("coming-soon-916") ||
+    document.body.classList.contains("portrait") ||
+    params.get("format") === "916";
   const W = isPortrait ? 1080 : 1920;
   const H = isPortrait ? 1920 : 1080;
   const LAYOUT = isPortrait
@@ -34,8 +36,11 @@
   const stage = $("#stage");
   let stageScale = 1;
   function fitStage() {
-    const pad = innerWidth <= 640 ? 0.92 : 0.96;
-    stageScale = Math.min(innerWidth / W, innerHeight / H, 1) * pad;
+    const inset = isPortrait && document.body.classList.contains("coming-soon-916") ? 12 : 0;
+    const pad = document.body.classList.contains("coming-soon-916") ? 0.98 : innerWidth <= 640 ? 0.92 : 0.96;
+    const availW = Math.max(1, innerWidth - inset * 2);
+    const availH = Math.max(1, innerHeight - inset * 2);
+    stageScale = Math.min(availW / W, availH / H) * pad;
     stage.style.transform = `translate(-50%, -50%) scale(${stageScale})`;
   }
   fitStage();
@@ -208,12 +213,16 @@
     return s;
   });
   function fitWaveText() {
-    if (innerWidth <= 640) {
+    const narrow = document.body.classList.contains("coming-soon-916") || innerWidth <= 640;
+    if (narrow) {
       waveText.style.whiteSpace = "normal";
       waveText.style.textAlign = "center";
       waveText.style.left = "50%";
       waveText.style.transform = "translateX(-50%)";
-      waveText.style.width = Math.min(innerWidth * 0.92, LAYOUT.waveTextW) + "px";
+      const boxW = document.body.classList.contains("coming-soon-916")
+        ? LAYOUT.waveTextW
+        : Math.min(innerWidth * 0.92, LAYOUT.waveTextW);
+      waveText.style.width = boxW + "px";
     } else {
       waveText.style.whiteSpace = "nowrap";
       waveText.style.textAlign = "";

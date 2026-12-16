@@ -1,40 +1,27 @@
 <!DOCTYPE html>
-<html lang="bs">
+<html lang="bs" class="coming-soon-916">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0d1b1f">
     <base href="{{ rtrim(asset('coming-soon'), '/') }}/">
-    <title>ZU SC Dr Brkić · 20 godina sa vama</title>
-    <meta name="description" content="Specijalistički centar Dr Brkić, Doboj — 20 godina sa vama. Novi web uskoro.">
+    <title>ZU SC Dr Brkić · Uskoro</title>
+    <meta name="description" content="Specijalistički centar Dr Brkić, Doboj — 20 godina sa vama. Nova web stranica uskoro.">
     <meta name="robots" content="noindex, nofollow">
-    <link rel="stylesheet" href="style.css?v=4">
-    <link rel="stylesheet" href="style-portrait.css?v=2">
-    <style>
-        #ref, #hint { display: none !important; }
-        html, body { min-height: 100dvh; min-height: 100svh; touch-action: manipulation; }
-        #stage { will-change: transform; }
-        @media (max-width: 640px) {
-            #waveText { max-width: 94vw; text-align: center; white-space: normal; line-height: 1.15 !important; }
-            #waveText span { display: inline !important; }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="stylesheet" href="style-landing.css?v=1">
+    <style>#ref, #hint { display: none !important; }</style>
 </head>
-<body>
-<script>
-    document.body.classList.toggle(
-        'portrait',
-        window.innerWidth < window.innerHeight || window.innerWidth <= 900
-    );
-</script>
+<body class="portrait coming-soon-916">
 <div id="stage">
     <div id="bgWrap">
         <div id="bg"><img src="glavna slika.jpg" alt=""></div>
     </div>
     <div id="sun"></div>
 
-    <svg id="birds" viewBox="0 0 1920 1080"></svg>
+    <svg id="birds" viewBox="0 0 1080 1920" aria-hidden="true"></svg>
 
-    <svg id="waveSvg" viewBox="0 0 1920 1080"><path id="wavePath" fill="#1fbba6"/></svg>
+    <svg id="waveSvg" viewBox="0 0 1080 1920" aria-hidden="true"><path id="wavePath" fill="#1fbba6"/></svg>
     <div id="waveText"></div>
 
     <div id="logoWrap"><div id="logo"></div></div>
@@ -92,28 +79,11 @@
         </svg>
     </div>
 
-    <canvas id="fx" width="1920" height="1080"></canvas>
+    <canvas id="fx" width="1080" height="1920"></canvas>
     <img id="ref" src="finalni polozaj.jpg" alt="">
 </div>
 
-<script>
-    (function () {
-        var portrait = document.body.classList.contains('portrait');
-        var fx = document.getElementById('fx');
-        if (fx) {
-            fx.width = portrait ? 1080 : 1920;
-            fx.height = portrait ? 1920 : 1080;
-        }
-        var last = portrait;
-        window.addEventListener('resize', function () {
-            var now = window.innerWidth < window.innerHeight || window.innerWidth <= 900;
-            if (now !== last) {
-                location.reload();
-            }
-        });
-    })();
-</script>
 <script src="assets/js/gsap.min.js"></script>
-<script src="main.js?v=7"></script>
+<script src="main.js?v=8"></script>
 </body>
 </html>
