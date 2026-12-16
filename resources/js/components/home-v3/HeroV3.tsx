@@ -59,17 +59,19 @@ export default function HeroV3({ visits, news }: HeroV3Props) {
                     </p>
                     <h1
                         id="v3-naslov"
-                        className="hero-rise mt-3 font-display text-[1.9rem] font-bold leading-[1.1] tracking-[-0.03em] text-ink sm:text-[2.6rem] lg:max-w-[33rem] xl:max-w-[36rem] xl:text-[3.1rem]"
+                        className="hero-rise mt-3 font-display text-[1.9rem] font-bold leading-[1.1] tracking-[-0.03em] text-ink sm:text-[2.6rem] lg:max-w-[36rem] lg:text-[2.15rem] lg:leading-[1.14] xl:max-w-[38rem] xl:text-[2.45rem] 2xl:text-[2.85rem]"
                         style={{ '--rise-delay': '60ms' } as React.CSSProperties}
                     >
-                        Specijalistički pregledi i dijagnostika u Doboju
+                        Specijalistički pregledi i
+                        <br className="lg:hidden" />
+                        <span className="lg:whitespace-nowrap"> dijagnostika u Doboju</span>
                     </h1>
                     <p
-                        className="hero-rise mt-4 max-w-xl text-[0.98rem] lg:max-w-[33rem] xl:max-w-[36rem] leading-relaxed text-ink-soft sm:text-[1.05rem]"
+                        className="hero-rise mt-4 max-w-xl text-[0.98rem] leading-relaxed text-ink-soft sm:text-[1.05rem] lg:mt-3 lg:max-w-[36rem] xl:max-w-[38rem]"
                         style={{ '--rise-delay': '120ms' } as React.CSSProperties}
                     >
-                        Radiologija i ultrazvuk, laboratorijske analize, porodična medicina, medicina rada, fizijatrija i
-                        specijalisti — sve na jednoj adresi u Doboju, već 20 godina.
+                        Radiologija i ultrazvuk, laboratorijske analize, porodična medicina, medicina rada, fizijatrija
+                        i specijalisti — sve na jednoj adresi u Doboju, već 20 godina.
                     </p>
                     <div
                         className="hero-rise mt-6 flex flex-wrap items-center gap-x-6 gap-y-3"
