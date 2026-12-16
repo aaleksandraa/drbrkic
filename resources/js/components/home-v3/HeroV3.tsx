@@ -93,7 +93,7 @@ export default function HeroV3({ visits, news }: HeroV3Props) {
                 </div>
 
                 <div
-                    className="pointer-events-none absolute right-[6%] top-[46%] z-40 hidden w-[min(38vw,15.5rem)] -translate-y-1/2 lg:block xl:right-[8%]"
+                    className="pointer-events-none absolute left-[49%] top-[36%] z-40 hidden w-[min(34vw,15.5rem)] -translate-x-1/2 -translate-y-1/2 lg:block xl:left-[51%] 2xl:left-[52%]"
                     aria-hidden="true"
                 >
                     <AnniversaryBadge
