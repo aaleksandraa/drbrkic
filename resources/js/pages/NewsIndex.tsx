@@ -3,7 +3,7 @@ import { useState } from 'react';
 import SiteLayout from '@/layout/SiteLayout';
 import PageHero from '@/components/PageHero';
 import ClinicImage from '@/components/ClinicImage';
-import type { SeoData, SharedProps, SpecialistVisitItem } from '@/types';
+import type { SeoData, ServiceHeroPhoto, SharedProps, SpecialistVisitItem } from '@/types';
 import { telHref, visitTimeLabel } from '@/types';
 
 interface Article {
@@ -21,9 +21,10 @@ interface NewsIndexProps {
     categories: { name: string; slug: string }[];
     specialistVisits: SpecialistVisitItem[];
     seo: SeoData;
+    pageHero: ServiceHeroPhoto;
 }
 
-export default function NewsIndex({ articles, categories, specialistVisits, seo }: NewsIndexProps) {
+export default function NewsIndex({ articles, categories, specialistVisits, seo, pageHero }: NewsIndexProps) {
     const { settings } = usePage<SharedProps>().props;
     const [filter, setFilter] = useState<string | null>(null);
 
@@ -37,7 +38,7 @@ export default function NewsIndex({ articles, categories, specialistVisits, seo 
                 label="Aktuelno"
                 title="Novosti i obavještenja"
                 intro="Pratite najnovije informacije iz ZU SC Dr Brkić — nove usluge, dolaske specijalista, akcije i obavještenja."
-                image="fasada"
+                photo={pageHero}
                 crumbs={[{ label: 'Početna', href: '/' }, { label: 'Novosti' }]}
             >
                 <div className="mt-7 flex flex-wrap gap-x-8 gap-y-2 border-l-2 border-teal-500 pl-5">

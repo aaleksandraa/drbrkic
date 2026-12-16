@@ -2,10 +2,10 @@ import { usePage } from '@inertiajs/react';
 import SiteLayout from '@/layout/SiteLayout';
 import PageHero from '@/components/PageHero';
 import ClinicImage from '@/components/ClinicImage';
-import type { SeoData, SharedProps } from '@/types';
+import type { SeoData, ServiceHeroPhoto, SharedProps } from '@/types';
 import { mapsHref, mapsNavHref, telHref } from '@/types';
 
-export default function Contact({ seo }: { seo: SeoData }) {
+export default function Contact({ seo, pageHero }: { seo: SeoData; pageHero: ServiceHeroPhoto }) {
     const { settings } = usePage<SharedProps>().props;
     const query = `ZU SC Dr Brkić, ${settings.address}, ${settings.city}`;
     const embedSrc = `https://www.google.com/maps?q=${encodeURIComponent(query)}&output=embed`;
@@ -16,7 +16,7 @@ export default function Contact({ seo }: { seo: SeoData }) {
                 label="Kontakt"
                 title="Kontaktirajte nas"
                 intro="Tu smo za vas – pozovite, pišite ili nas posjetite lično. Rado ćemo odgovoriti na sva vaša pitanja."
-                image="ulaz"
+                photo={pageHero}
                 crumbs={[{ label: 'Početna', href: '/' }, { label: 'Kontakt' }]}
             />
 

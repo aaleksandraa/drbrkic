@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Department;
 use App\Models\Doctor;
+use App\Support\DepartmentHero;
 use App\Support\Seo;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -34,6 +35,7 @@ class DoctorController extends Controller
             ->get(['name', 'slug']);
 
         return Inertia::render('DoctorIndex', [
+            'pageHero' => DepartmentHero::default(),
             'doctors' => $doctors,
             'departments' => $departments,
             'seo' => Seo::make(

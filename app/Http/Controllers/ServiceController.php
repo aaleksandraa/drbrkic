@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Service;
+use App\Support\DepartmentHero;
 use App\Support\ImagingPreparation;
 use App\Support\LymphDrainage;
 use App\Support\PriceListDocument;
@@ -42,7 +43,8 @@ class ServiceController extends Controller
         }
 
         $lymphDrainage = LymphDrainage::forService($service->slug);
-        $hero = ServiceHero::forSlug($service->slug);
+        $hero = ServiceHero::forSlug($service->slug)
+            ?? DepartmentHero::forSlug($service->department?->slug);
         $ogImage = ServiceHero::ogUrl($service->slug)
             ?? Seo::clinicImage($service->image_path ?: $service->department?->image_path);
 

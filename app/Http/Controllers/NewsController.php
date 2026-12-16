@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\NewsArticle;
 use App\Models\NewsCategory;
 use App\Models\SpecialistVisit;
+use App\Support\DepartmentHero;
 use App\Support\PriceListDocument;
 use App\Support\Seo;
 use Inertia\Inertia;
@@ -35,6 +36,7 @@ class NewsController extends Controller
             ->map(fn ($v) => $v->toFrontend());
 
         return Inertia::render('NewsIndex', [
+            'pageHero' => DepartmentHero::default(),
             'articles' => $articles,
             'categories' => NewsCategory::active()->get(['name', 'slug']),
             'specialistVisits' => $visits,

@@ -3,15 +3,16 @@ import { useState } from 'react';
 import SiteLayout from '@/layout/SiteLayout';
 import PageHero from '@/components/PageHero';
 import DoctorPortrait, { doctorCrop } from '@/components/DoctorPortrait';
-import type { HomeDoctor, NavItem, SeoData } from '@/types';
+import type { HomeDoctor, NavItem, SeoData, ServiceHeroPhoto } from '@/types';
 
 interface DoctorIndexProps {
     doctors: (HomeDoctor & { shortBio: string | null })[];
     departments: NavItem[];
     seo: SeoData;
+    pageHero: ServiceHeroPhoto;
 }
 
-export default function DoctorIndex({ doctors, departments, seo }: DoctorIndexProps) {
+export default function DoctorIndex({ doctors, departments, seo, pageHero }: DoctorIndexProps) {
     const [filter, setFilter] = useState<string | null>(null);
     const filtered = filter ? doctors.filter((d) => d.department?.slug === filter) : doctors;
 
@@ -21,7 +22,7 @@ export default function DoctorIndex({ doctors, departments, seo }: DoctorIndexPr
                 label="Stručni tim"
                 title="Doktori i specijalisti ZU SC Dr Brkić"
                 intro="Pregledajte naš medicinski tim po odjeljenjima, specijalnostima i uslugama."
-                image="krilo"
+                photo={pageHero}
                 crumbs={[{ label: 'Početna', href: '/' }, { label: 'Doktori' }]}
             />
 

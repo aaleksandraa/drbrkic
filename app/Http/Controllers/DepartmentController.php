@@ -6,6 +6,7 @@ use App\Models\Department;
 use App\Models\Doctor;
 use App\Models\SpecialistVisit;
 use App\Support\ConsultingSpecialists;
+use App\Support\DepartmentHero;
 use App\Support\ImagingPreparation;
 use App\Support\Seo;
 use Inertia\Inertia;
@@ -45,6 +46,7 @@ class DepartmentController extends Controller
                 'faq' => $department->faq ?? [],
                 'preparation' => ImagingPreparation::forDepartment($department->slug),
                 'image' => $department->image_path,
+                'hero' => DepartmentHero::forSlug($department->slug),
                 'gallery' => $department->gallery ?? [],
                 'services' => $department->services->map->only(['name', 'slug', 'summary', 'label'])->values(),
                 'doctors' => $doctors->map->toListItem()->values(),

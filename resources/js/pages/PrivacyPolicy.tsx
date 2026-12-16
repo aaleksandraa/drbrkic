@@ -10,7 +10,7 @@ import {
     privacyProcessingPurposes,
     privacyUserRights,
 } from '@/data/privacyPolicy';
-import type { SeoData } from '@/types';
+import type { SeoData, ServiceHeroPhoto } from '@/types';
 
 function Section({
     id,
@@ -47,14 +47,14 @@ function BulletList({ items }: { items: string[] }) {
     );
 }
 
-export default function PrivacyPolicy({ seo }: { seo: SeoData }) {
+export default function PrivacyPolicy({ seo, pageHero }: { seo: SeoData; pageHero: ServiceHeroPhoto }) {
     return (
         <SiteLayout seo={seo}>
             <PageHero
                 label="Politika privatnosti"
                 title="Zaštita ličnih podataka"
                 intro="Način na koji ZU SC Dr Brkić prikuplja, obrađuje i štiti lične i zdravstvene podatke pacijenata, posjetilaca web stranice i kandidata za posao."
-                image="detalj"
+                photo={pageHero}
                 crumbs={[{ label: 'Početna', href: '/' }, { label: 'Politika privatnosti' }]}
             >
                 <a

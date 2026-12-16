@@ -6,7 +6,7 @@ import ClinicImage from '@/components/ClinicImage';
 import PhoneIcon from '@/components/PhoneIcon';
 import PreparationGuide from '@/components/PreparationGuide';
 import DoctorList, { type DoctorListItem } from '@/components/DoctorList';
-import type { Consultant, Faq, PreparationGuideData, SeoData, SharedProps, SpecialistVisitItem } from '@/types';
+import type { Consultant, Faq, PreparationGuideData, SeoData, ServiceHeroPhoto, SharedProps, SpecialistVisitItem } from '@/types';
 import { priceListHref, telHref, visitTimeLabel } from '@/types';
 
 interface DepartmentShowProps {
@@ -21,6 +21,7 @@ interface DepartmentShowProps {
         faq: Faq[];
         preparation: PreparationGuideData | null;
         image: string | null;
+        hero: ServiceHeroPhoto;
         gallery: string[];
         services: { name: string; slug: string; summary: string | null; label: string | null }[];
         doctors: DoctorListItem[];
@@ -40,7 +41,7 @@ export default function DepartmentShow({ department, otherDepartments, seo }: De
                 label="Odjeljenje"
                 title={department.pageTitle ?? department.name}
                 intro={department.shortDescription}
-                image={department.image ?? 'fasada'}
+                photo={department.hero}
                 crumbs={[
                     { label: 'Početna', href: '/' },
                     { label: 'Odjeljenja', href: '/#odjeljenja' },

@@ -7,15 +7,6 @@ const CARD_TITLE: Record<string, string> = {
     radiologija: 'Radiologija i UZV',
 };
 
-const CARD_IMAGE: Record<string, string> = {
-    radiologija: '/images/blog/ct1-670x446.jpg',
-    laboratorija: '/images/blog/uredjaj-670x446.jpg',
-    'porodicna-medicina': '/images/tim/dr-radenka-markovic.jpg',
-    'medicina-rada': '/images/tim/cijeli-tim-unutar.jpg',
-    fizijatrija: '/images/usluge/shockwave-terapija.jpg',
-    'specijalisticki-pregledi': '/images/tim/dr-jovica-brkic.jpg',
-};
-
 export default function DepartmentsV2({ departments }: { departments: HomeDepartment[] }) {
     return (
         <section id="odjeljenja" aria-labelledby="odjeljenja-naslov" className="bg-white py-14 lg:py-20">
@@ -37,7 +28,7 @@ export default function DepartmentsV2({ departments }: { departments: HomeDepart
                             className="group relative isolate block overflow-hidden rounded-md"
                         >
                             <ClinicImage
-                                crop={CARD_IMAGE[department.slug] ?? department.image ?? 'fasada'}
+                                crop={department.image ?? `/images/odjeljenja/${department.slug}.jpg`}
                                 decorative
                                 className="aspect-[5/4] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04] sm:aspect-[4/3]"
                                 sizes="(min-width: 1280px) 16vw, (min-width: 1024px) 33vw, 50vw"

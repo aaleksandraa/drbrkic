@@ -2,16 +2,17 @@ import { Link, usePage } from '@inertiajs/react';
 import SiteLayout from '@/layout/SiteLayout';
 import PageHero from '@/components/PageHero';
 import PriceListExplorer from '@/components/PriceListExplorer';
-import type { PriceGroup, SeoData, SharedProps } from '@/types';
+import type { PriceGroup, SeoData, ServiceHeroPhoto, SharedProps } from '@/types';
 import { telHref } from '@/types';
 
 interface PriceListProps {
     groups: PriceGroup[];
     updatedAt: string | null;
     seo: SeoData;
+    pageHero: ServiceHeroPhoto;
 }
 
-export default function PriceList({ groups, updatedAt, seo }: PriceListProps) {
+export default function PriceList({ groups, updatedAt, seo, pageHero }: PriceListProps) {
     const { settings } = usePage<SharedProps>().props;
 
     return (
@@ -20,7 +21,7 @@ export default function PriceList({ groups, updatedAt, seo }: PriceListProps) {
                 label="Cjenovnik"
                 title="Cjenovnik medicinskih usluga"
                 intro="Pretražite cijene po usluzi ili otvorite odjeljenje. Cijene su izražene u konvertibilnim markama (KM)."
-                image="natpis"
+                photo={pageHero}
                 crumbs={[{ label: 'Početna', href: '/' }, { label: 'Cjenovnik' }]}
             >
                 <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">

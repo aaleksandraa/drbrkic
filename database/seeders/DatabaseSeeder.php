@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Support\DepartmentHero;
 use App\Models\Department;
 use App\Models\Doctor;
 use App\Models\NewsArticle;
@@ -110,7 +111,6 @@ class DatabaseSeeder extends Seeder
                     ['question' => 'Da li je potrebna posebna priprema za CT koronarografiju?', 'answer' => 'Ne preskačite redovnu terapiju za krvni pritisak i srce. Ne pijte kafu, čaj, energetska pića ni alkohol prije pregleda i ne jedite 3–4 sata prije snimanja.'],
                     ['question' => 'Kako se pripremiti za pregled abdomena?', 'answer' => 'Za MR abdomena, MRCP, enterografiju i CT abdomena potrebno je očistiti crijeva laksativom. Jedan dan prije pregleda prestanite sa čvrstom hranom i pijte samo bistre napitke. Detaljne upute date su u sekciji Priprema za pregled.'],
                 ],
-                'image_path' => 'fasada',
                 'gallery' => ['fasada', 'mreza', 'ulaz', 'detalj'],
                 'sort_order' => 1,
             ],
@@ -137,7 +137,6 @@ class DatabaseSeeder extends Seeder
                     ['question' => 'Da li moram biti natašte?', 'answer' => 'Za većinu biohemijskih analiza preporučuje se dolazak natašte. Za konkretne analize kontaktirajte recepciju.'],
                     ['question' => 'Kada su gotovi rezultati?', 'answer' => 'Rok zavisi od vrste analize. Za rutinske analize informacije dobijate prilikom predaje uzorka.'],
                 ],
-                'image_path' => 'ulaz',
                 'gallery' => ['ulaz', 'krilo', 'fasada', 'natpis'],
                 'sort_order' => 2,
             ],
@@ -162,7 +161,6 @@ class DatabaseSeeder extends Seeder
                 'faq' => [
                     ['question' => 'Da li je potrebno zakazivanje?', 'answer' => 'Preporučujemo zakazivanje radi kraćeg čekanja i bolje organizacije termina.'],
                 ],
-                'image_path' => 'krilo',
                 'gallery' => ['krilo', 'ulaz', 'fasada', 'nebo'],
                 'sort_order' => 3,
             ],
@@ -188,7 +186,6 @@ class DatabaseSeeder extends Seeder
                 'faq' => [
                     ['question' => 'Šta ponijeti na pregled medicine rada?', 'answer' => 'Ponesite lični dokument i dostupnu medicinsku dokumentaciju. Za pojedine preglede mogu biti potrebni dodatni obrasci.'],
                 ],
-                'image_path' => 'natpis',
                 'gallery' => ['natpis', 'fasada', 'ulaz', 'mreza'],
                 'sort_order' => 4,
             ],
@@ -220,7 +217,6 @@ class DatabaseSeeder extends Seeder
                     ['question' => 'Da li svaka usluga zahtijeva pregled fizijatra?', 'answer' => 'Za većinu terapijskih procedura preporučuje se pregled fizijatra kako bi se odabrao siguran i koristan plan terapije.'],
                     ['question' => 'Da li radite limfnu drenažu?', 'answer' => 'Da. Limfna drenaža se provodi u saradnji sa Gordanom Kolb iz Švajcarske, u okviru periodičnih dolazaka. Termine i zakazivanje pronađite na stranici usluge Limfna drenaža.'],
                 ],
-                'image_path' => 'mreza',
                 'gallery' => ['mreza', 'detalj', 'ulaz', 'krilo'],
                 'sort_order' => 5,
             ],
@@ -237,7 +233,6 @@ class DatabaseSeeder extends Seeder
                     ['question' => 'Kako saznati kada dolazi specijalista?', 'answer' => 'Naredni termini objavljuju se u sekciji Novosti i na početnoj stranici. Aktuelne termine možete dobiti i pozivom recepcije.'],
                     ['question' => 'Da li je potrebna uputnica?', 'answer' => 'Za privatne pacijente uputnica nije obavezna. Preporučujemo da ponesete prethodnu medicinsku dokumentaciju i nalaze koji se odnose na tegobe.'],
                 ],
-                'image_path' => 'nebo',
                 'gallery' => ['nebo', 'fasada', 'natpis', 'ulaz'],
                 'sort_order' => 6,
             ],
@@ -249,6 +244,7 @@ class DatabaseSeeder extends Seeder
             $row['show_on_home'] = 1;
             $row['seo_title'] = $row['page_title'];
             $row['seo_description'] = $row['short_description'];
+            $row['image_path'] = DepartmentHero::cardPath($row['slug']);
             $out[$row['slug']] = Department::updateOrCreate(['slug' => $row['slug']], $row);
         }
 
@@ -496,13 +492,12 @@ class DatabaseSeeder extends Seeder
         ];
 
         $out = [];
-        $serviceCrops = ['fasada', 'mreza', 'ulaz', 'detalj', 'krilo', 'natpis', 'nebo'];
         foreach ($rows as $i => $row) {
             $departmentSlug = $row['department'];
             unset($row['department']);
 
             $row['department_id'] = $departments[$departmentSlug]->id;
-            $row['image_path'] = $serviceCrops[$i % count($serviceCrops)];
+            $row['image_path'] = DepartmentHero::cardPath($departmentSlug);
             $row['is_active'] = 1;
             $row['benefits'] = $row['benefits'] ?? $defaultBenefits;
             $row['preparation'] = $row['preparation'] ?? $defaultPreparation;

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\ContactMessage;
 use App\Models\SiteSetting;
+use App\Support\DepartmentHero;
 use App\Support\Seo;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -17,6 +18,7 @@ class ContactController extends Controller
     public function show(): Response
     {
         return Inertia::render('Contact', [
+            'pageHero' => DepartmentHero::default(),
             'seo' => Seo::make(
                 title: 'Kontakt – zakažite pregled',
                 description: 'Kontaktirajte ZU SC Dr Brkić Doboj – telefoni, e-mail, adresa, radno vrijeme i mapa lokacije.',

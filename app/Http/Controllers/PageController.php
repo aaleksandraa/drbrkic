@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\DepartmentHero;
 use App\Support\PriceListDocument;
 use App\Support\Seo;
 use Inertia\Inertia;
@@ -24,6 +25,7 @@ class PageController extends Controller
     public function privacyPolicy(): Response
     {
         return Inertia::render('PrivacyPolicy', [
+            'pageHero' => DepartmentHero::default(),
             'seo' => Seo::make(
                 title: 'Politika privatnosti',
                 description: 'Politika privatnosti ZU SC Dr Brkić — prikupljanje, obrada i zaštita ličnih i zdravstvenih podataka u skladu sa zakonom BiH.',
@@ -37,6 +39,7 @@ class PageController extends Controller
         $payload = PriceListDocument::payload();
 
         return Inertia::render('PriceList', [
+            'pageHero' => DepartmentHero::default(),
             'groups' => $payload['groups'],
             'updatedAt' => $payload['updatedAt'],
             'seo' => Seo::make(
