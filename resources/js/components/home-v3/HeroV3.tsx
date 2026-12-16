@@ -50,7 +50,7 @@ export default function HeroV3({ visits, news }: HeroV3Props) {
                     className="pointer-events-none absolute inset-y-0 left-0 -z-10 hidden w-[62%] bg-[linear-gradient(to_right,white_58%,transparent)] lg:block"
                 />
 
-                <div className="relative mx-auto w-full max-w-[1360px] px-4 pb-8 pt-2 sm:px-6 lg:px-10 lg:py-14">
+                <div className="relative z-10 mx-auto w-full max-w-[1360px] px-4 pb-8 pt-2 sm:px-6 lg:px-10 lg:py-14">
                     <p
                         className="hero-rise text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-teal-700 sm:text-[0.8rem]"
                         style={{ '--rise-delay': '0ms' } as React.CSSProperties}
@@ -93,12 +93,12 @@ export default function HeroV3({ visits, news }: HeroV3Props) {
                 </div>
 
                 <div
-                    className="pointer-events-none absolute bottom-0 left-1/2 z-30 hidden max-w-[10.5rem] -translate-x-1/2 translate-y-[48%] lg:block"
+                    className="pointer-events-none absolute right-[6%] top-[46%] z-40 hidden w-[min(38vw,15.5rem)] -translate-y-1/2 lg:block xl:right-[8%]"
                     aria-hidden="true"
                 >
                     <AnniversaryBadge
-                        size="sm"
-                        className="pointer-events-auto max-w-[10.5rem] drop-shadow-[0_10px_28px_rgba(8,33,30,0.5)]"
+                        size="hero"
+                        className="pointer-events-auto drop-shadow-[0_12px_36px_rgba(8,33,30,0.55)]"
                     />
                 </div>
             </div>

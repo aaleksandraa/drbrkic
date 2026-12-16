@@ -30,12 +30,13 @@ interface AnniversaryBadgeProps {
     className?: string;
     /** 0–20; animira se kad uđe u viewport */
     animateCount?: boolean;
-    size?: 'default' | 'sm';
+    size?: 'default' | 'sm' | 'hero';
 }
 
 const sizeClasses = {
     default: 'w-full max-w-[min(100%,22rem)] sm:max-w-sm lg:max-w-md lg:mx-0',
     sm: 'w-full max-w-[6.75rem] sm:max-w-[7.5rem]',
+    hero: 'w-full max-w-[9.5rem] sm:max-w-[10.5rem] lg:max-w-[14.5rem] xl:max-w-[15.5rem]',
 } as const;
 
 export default function AnniversaryBadge({
