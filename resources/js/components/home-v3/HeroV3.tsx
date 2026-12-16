@@ -67,11 +67,14 @@ export default function HeroV3({ visits, news }: HeroV3Props) {
                         <span className="lg:whitespace-nowrap"> dijagnostika u Doboju</span>
                     </h1>
                     <p
-                        className="hero-rise mt-4 max-w-xl text-[0.98rem] leading-relaxed text-ink-soft sm:text-[1.05rem] lg:mt-3 lg:max-w-[36rem] xl:max-w-[38rem]"
+                        className="hero-rise mt-4 max-w-xl text-[0.98rem] leading-relaxed text-ink-soft sm:text-[1.05rem] lg:mt-3 lg:max-w-[36rem] lg:leading-[1.55] xl:max-w-[38rem]"
                         style={{ '--rise-delay': '120ms' } as React.CSSProperties}
                     >
-                        Radiologija i ultrazvuk, laboratorijske analize, porodična medicina, medicina rada, fizijatrija
-                        i specijalisti — sve na jednoj adresi u Doboju, već 20 godina.
+                        Radiologija i ultrazvuk, laboratorijske analize, porodična medicina,
+                        <br className="hidden lg:block" />
+                        medicina rada, fizijatrija i specijalisti.
+                        <br className="hidden lg:block" />
+                        Sve na jednoj adresi u Doboju, već 20 godina.
                     </p>
                     <div
                         className="hero-rise mt-6 flex flex-wrap items-center gap-x-6 gap-y-3"
