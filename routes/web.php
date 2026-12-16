@@ -14,10 +14,24 @@ use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Middleware\NoIndex;
 use App\Support\Seo;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 Route::view('/uskoro', 'coming-soon')->name('coming-soon.preview');
+
+Route::post('/pristup', function (Request $request) {
+    $expected = (string) config('site.coming_soon_password');
+    $given = (string) $request->input('password', '');
+
+    if ($expected !== '' && hash_equals($expected, $given)) {
+        $request->session()->put('site_preview_bypass', true);
+
+        return redirect('/');
+    }
+
+    return redirect()->back()->with('coming_soon_error', 'Pogrešna lozinka.');
+})->middleware('throttle:12,1')->name('coming-soon.unlock');
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/v1', [HomeController::class, 'v1'])->name('home.v1');

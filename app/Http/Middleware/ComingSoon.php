@@ -19,21 +19,23 @@ class ComingSoon
         }
 
         return response()
-            ->view('coming-soon')
+            ->view('coming-soon', [
+                'error' => $request->session()->get('coming_soon_error'),
+            ])
             ->header('Cache-Control', 'no-cache, private');
     }
 
     private function allowsThrough(Request $request): bool
     {
-        if (! $request->isMethod('GET') && ! $request->isMethod('HEAD')) {
+        if ($request->is('up', 'admin', 'admin/*', 'coming-soon', 'coming-soon/*', 'build/*')) {
             return true;
         }
 
-        if ($request->is('up', 'uskoro', 'admin', 'admin/*', 'coming-soon', 'coming-soon/*')) {
+        if ($request->is('pristup') && $request->isMethod('POST')) {
             return true;
         }
 
-        if (app()->environment('local') && ($request->is('build/*') || $request->is('@vite/*'))) {
+        if (app()->environment('local') && $request->is('@vite/*')) {
             return true;
         }
 

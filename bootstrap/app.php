@@ -16,10 +16,9 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->redirectGuestsTo('/admin/login');
         $middleware->redirectUsersTo('/admin');
-        $middleware->web(prepend: [
-            ComingSoon::class,
-        ]);
+        $middleware->trustProxies(at: '*');
         $middleware->web(append: [
+            ComingSoon::class,
             HandleRedirects::class,
             HandleInertiaRequests::class,
         ]);

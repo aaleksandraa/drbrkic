@@ -17,4 +17,6 @@ return [
 
     'coming_soon_preview_key' => env('SITE_COMING_SOON_PREVIEW_KEY'),
 
+    'coming_soon_password' => env('SITE_COMING_SOON_PASSWORD'),
+
 ];

@@ -9,7 +9,7 @@
 
   const frame = $("#landing-frame");
   const canvas = $("#landing-confetti");
-  if (!frame || !canvas) return;
+  if (!frame) return;
 
   const svgEl = (tag, attrs, parent) => {
     const el = document.createElementNS(SVGNS, tag);
@@ -126,9 +126,9 @@
   const loopStart = performance.now();
 
   /* --- Lagani konfeti (canvas u okviru stranice) --- */
-  const ctx = canvas.getContext("2d");
+  const ctx = canvas?.getContext("2d");
   const colors = ["#1fbba6", "#0a8f8b", "#ffffff", "#7fe0d0"];
-  const flakes = Array.from({ length: 18 }, () => ({
+  const flakes = canvas ? Array.from({ length: 18 }, () => ({
     x: Math.random(),
     y: Math.random(),
     s: 3 + Math.random() * 5,
@@ -137,9 +137,10 @@
     rot: Math.random() * Math.PI,
     vr: (Math.random() - 0.5) * 0.002,
     c: colors[(Math.random() * colors.length) | 0],
-  }));
+  })) : [];
 
   function sizeCanvas() {
+    if (!canvas || !ctx) return { w: 0, h: 0 };
     const r = frame.getBoundingClientRect();
     const dpr = Math.min(devicePixelRatio || 1, 2);
     canvas.width = Math.max(1, Math.floor(r.width * dpr));
@@ -154,6 +155,7 @@
   }).observe(frame);
 
   function drawConfetti(dt) {
+    if (!ctx) return;
     ctx.clearRect(0, 0, CW, CH);
     for (const p of flakes) {
       p.y += p.vy * dt;
@@ -196,7 +198,7 @@
       glare?.setAttribute("opacity", glareO.toFixed(3));
     }
 
-    if (!reduced) drawConfetti(dt);
+    if (!reduced && canvas) drawConfetti(dt);
     requestAnimationFrame(frameLoop);
   }
   requestAnimationFrame(frameLoop);
