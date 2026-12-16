@@ -17,6 +17,8 @@ use App\Support\Seo;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
+Route::view('/uskoro', 'coming-soon')->name('coming-soon.preview');
+
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/v1', [HomeController::class, 'v1'])->name('home.v1');
 Route::get('/v2', [HomeController::class, 'v2'])->name('home.v2');

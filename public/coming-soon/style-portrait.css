@@ -1,0 +1,59 @@
+/* 9:16 (1080×1920) — vertical / Stories / Reels */
+body.portrait #stage {
+  width: 1080px;
+  height: 1920px;
+}
+
+body.portrait #bgWrap,
+body.portrait #bg {
+  width: 1080px;
+  height: 1920px;
+}
+body.portrait #bg {
+  clip-path: inset(0 0 40% 0);
+}
+body.portrait #bg img {
+  width: 1940px;
+  height: 1091px;
+  max-width: none;
+  position: absolute;
+  left: 50%;
+  top: 1080px;
+  transform: translate(-54%, -74%);
+  transform-origin: center center;
+  /* Strip stock photo footer (baked wave + text) — SVG draws the footer */
+  clip-path: inset(0 0 40% 0);
+}
+
+body.portrait #sun {
+  background:
+    radial-gradient(circle at 820px 200px, rgba(255, 250, 230, 0.7) 0, rgba(255, 250, 230, 0) 480px),
+    radial-gradient(circle at 540px 920px, rgba(255, 255, 255, 0.28) 0, rgba(255, 255, 255, 0) 380px);
+}
+
+body.portrait #birds,
+body.portrait #waveSvg,
+body.portrait #fx {
+  width: 1080px;
+  height: 1920px;
+}
+
+body.portrait #logoWrap {
+  width: 1080px;
+  height: 1920px;
+}
+body.portrait #logo {
+  left: 287px;
+  top: 88px;
+  width: 505px;
+  height: 305px;
+}
+
+body.portrait #badgeTilt {
+  left: 262px;
+  top: 418px;
+  width: 556px;
+  height: 601px;
+}
+
+body.portrait #ref { display: none !important; }

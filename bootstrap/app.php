@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\ComingSoon;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\HandleRedirects;
 use Illuminate\Foundation\Application;
@@ -15,6 +16,9 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->redirectGuestsTo('/admin/login');
         $middleware->redirectUsersTo('/admin');
+        $middleware->web(prepend: [
+            ComingSoon::class,
+        ]);
         $middleware->web(append: [
             HandleRedirects::class,
             HandleInertiaRequests::class,
