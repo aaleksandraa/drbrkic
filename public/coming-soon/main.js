@@ -13,7 +13,7 @@
         logoT: 88,
         logoW: 505,
         logoH: 305,
-        waveTextW: 940,
+        waveTextW: 1000,
         waveTextX: W / 2,
         waveBaseline: H - 1080 + 1009,
       }
@@ -24,7 +24,7 @@
         logoT: 343.5,
         logoW: 532,
         logoH: 321,
-        waveTextW: 613,
+        waveTextW: 920,
         waveTextX: 973.5,
         waveBaseline: 1009,
       };
@@ -34,11 +34,15 @@
   const stage = $("#stage");
   let stageScale = 1;
   function fitStage() {
-    stageScale = Math.min(innerWidth / W, innerHeight / H);
+    const pad = innerWidth <= 640 ? 0.92 : 0.96;
+    stageScale = Math.min(innerWidth / W, innerHeight / H, 1) * pad;
     stage.style.transform = `translate(-50%, -50%) scale(${stageScale})`;
   }
   fitStage();
-  addEventListener("resize", fitStage);
+  addEventListener("resize", () => {
+    fitStage();
+    if (typeof fitWaveText === "function") fitWaveText();
+  });
 
   const svgEl = (tag, attrs, parent) => {
     const el = document.createElementNS(SVGNS, tag);
@@ -195,7 +199,7 @@
   }
 
   /* ---------- Bottom line text ---------- */
-  const WAVE_TEXT = "Hvala što ste dio naše priče.";
+  const WAVE_TEXT = "Uskoro nova web stranica";
   const waveText = $("#waveText");
   const waveChars = [...WAVE_TEXT].map((ch) => {
     const s = document.createElement("span");
@@ -204,6 +208,18 @@
     return s;
   });
   function fitWaveText() {
+    if (innerWidth <= 640) {
+      waveText.style.whiteSpace = "normal";
+      waveText.style.textAlign = "center";
+      waveText.style.left = "50%";
+      waveText.style.transform = "translateX(-50%)";
+      waveText.style.width = Math.min(innerWidth * 0.92, LAYOUT.waveTextW) + "px";
+    } else {
+      waveText.style.whiteSpace = "nowrap";
+      waveText.style.textAlign = "";
+      waveText.style.transform = "";
+      waveText.style.width = "";
+    }
     const m = measure(WAVE_TEXT, "400 100px Poppins");
     const inkW = m.actualBoundingBoxLeft + m.actualBoundingBoxRight;
     const size = (LAYOUT.waveTextW / inkW) * 100;
@@ -284,7 +300,7 @@
   /* ---------- Confetti falling from the top ---------- */
   // Every piece is a closed-form function of loop time, so the loop wraps seamlessly.
   const CONFETTI_COLORS = ["#1fbba6", "#1fbba6", "#0a8f8b", "#e8202e", "#ffffff", "#7fe0d0", "#ffd166"];
-  const CONFETTI = { loop: 14, rate: 20, showerAt: 3.1, showerCount: 290 };
+  const CONFETTI = { loop: 14, rate: 5, showerAt: 3.1, showerCount: 24 };
   const confetti = [];
   function mulberry32(a) {
     return () => {
@@ -451,7 +467,7 @@
   let clickBusy = false;
   badgeClick.addEventListener("click", (e) => {
     e.stopPropagation();
-    burst(LAYOUT.revealX, LAYOUT.revealY, 70, 620, true);
+    burst(LAYOUT.revealX, LAYOUT.revealY, 18, 380, true);
     if (clickBusy) return;
     clickBusy = true;
     const ctl = gsap.timeline({ onComplete: () => (clickBusy = false) });

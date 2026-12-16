@@ -9,7 +9,15 @@
     <meta name="robots" content="noindex, nofollow">
     <link rel="stylesheet" href="style.css?v=4">
     <link rel="stylesheet" href="style-portrait.css?v=2">
-    <style>#ref, #hint { display: none !important; }</style>
+    <style>
+        #ref, #hint { display: none !important; }
+        html, body { min-height: 100dvh; min-height: 100svh; touch-action: manipulation; }
+        #stage { will-change: transform; }
+        @media (max-width: 640px) {
+            #waveText { max-width: 94vw; text-align: center; white-space: normal; line-height: 1.15 !important; }
+            #waveText span { display: inline !important; }
+        }
+    </style>
 </head>
 <body>
 <script>
@@ -106,6 +114,6 @@
     })();
 </script>
 <script src="assets/js/gsap.min.js"></script>
-<script src="main.js?v=5"></script>
+<script src="main.js?v=7"></script>
 </body>
 </html>

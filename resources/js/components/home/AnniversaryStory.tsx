@@ -1,8 +1,8 @@
 import { Link } from '@inertiajs/react';
-import { useCallback, useEffect, useRef, useState } from 'react';
 import Reveal from '@/components/Reveal';
 import { SectionMeta } from '@/components/Motif';
 import ClinicImage from '@/components/ClinicImage';
+import AnniversaryBadge from '@/components/home/AnniversaryBadge';
 
 const milestones = [
     { year: '2006', text: 'Osnivanje Specijalističke ambulante za kompjuterizovanu tomografiju „Dr. Brkić“ u Doboju' },
@@ -13,58 +13,7 @@ const milestones = [
     { year: '2024', text: 'Nastavak ulaganja u najsavremeniju medicinsku opremu i stručni kadar' },
 ];
 
-/** Counts 0 → 20 when the anniversary block enters the viewport. SSR always prints 20. */
-function AnniversaryCount({ onArm }: { onArm: () => void }) {
-    const [value, setValue] = useState(20);
-    const ref = useRef<HTMLSpanElement>(null);
-
-    useEffect(() => {
-        const el = ref.current;
-        if (!el) return;
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-        let frame = 0;
-        const observer = new IntersectionObserver(
-            (entries) => {
-                if (!entries[0]?.isIntersecting) return;
-                observer.disconnect();
-                onArm();
-                const start = performance.now();
-                const duration = 1600;
-                const tick = (now: number) => {
-                    const t = Math.min(1, (now - start) / duration);
-                    const eased = 1 - (1 - t) ** 3;
-                    setValue(Math.round(eased * 20));
-                    if (t < 1) frame = requestAnimationFrame(tick);
-                };
-                setValue(0);
-                frame = requestAnimationFrame(tick);
-            },
-            { threshold: 0.35 },
-        );
-
-        observer.observe(el);
-        return () => {
-            observer.disconnect();
-            cancelAnimationFrame(frame);
-        };
-    }, [onArm]);
-
-    return (
-        <span
-            ref={ref}
-            className="anniversary-num block select-none font-display text-[11rem] font-bold leading-[0.78] tracking-[-0.04em] text-transparent sm:text-[15.5rem] lg:text-[19rem]"
-            style={{ WebkitTextStroke: '2px rgba(35,188,166,0.82)' }}
-        >
-            {value}
-        </span>
-    );
-}
-
 export default function AnniversaryStory() {
-    const [armed, setArmed] = useState(false);
-    const onArm = useCallback(() => setArmed(true), []);
-
     return (
         <section aria-labelledby="dvadeset-naslov" className="relative isolate overflow-hidden bg-teal-950 py-20 text-teal-100/90 lg:py-28">
             <ClinicImage
@@ -90,22 +39,12 @@ export default function AnniversaryStory() {
                         <Reveal>
                             <h2 id="dvadeset-naslov" className="font-display leading-none">
                                 <span className="sr-only">20 godina sa vama</span>
-                                <span aria-hidden="true" className={`block ${armed ? 'anniversary-armed' : ''}`}>
-                                    <span className="relative block w-fit">
-                                        <AnniversaryCount onArm={onArm} />
-                                        <span
-                                            className="anniversary-script"
-                                            style={{ '--rise-delay': '280ms' } as React.CSSProperties}
-                                        >
-                                            godina
-                                        </span>
-                                    </span>
-                                    <span
-                                        className="anniversary-line mt-6 block text-3xl font-bold tracking-[-0.015em] text-white sm:mt-8 sm:text-4xl lg:text-[2.75rem]"
-                                        style={{ '--rise-delay': '420ms' } as React.CSSProperties}
-                                    >
-                                        sa vama
-                                    </span>
+                                <AnniversaryBadge className="mb-4 sm:mb-6" />
+                                <span
+                                    aria-hidden="true"
+                                    className="anniversary-line block text-3xl font-bold tracking-[-0.015em] text-white sm:text-4xl lg:text-[2.75rem]"
+                                >
+                                    sa vama
                                 </span>
                             </h2>
                             <p
