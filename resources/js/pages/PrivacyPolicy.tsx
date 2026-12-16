@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import SiteLayout from '@/layout/SiteLayout';
 import PageHero from '@/components/PageHero';
 import {
@@ -32,6 +32,53 @@ function Section({
             </h2>
             <div className="mt-4 space-y-4 text-[0.98rem] leading-relaxed text-ink-soft">{children}</div>
         </section>
+    );
+}
+
+function CookieControls() {
+    const [choice, setChoice] = useState<'granted' | 'denied' | null>(null);
+
+    useEffect(() => {
+        const sync = () => {
+            try {
+                const value = localStorage.getItem('drbrkic-analytics');
+                setChoice(value === 'granted' || value === 'denied' ? value : null);
+            } catch {
+                setChoice(null);
+            }
+        };
+        sync();
+        window.addEventListener('drbrkic-cookies', sync);
+        return () => window.removeEventListener('drbrkic-cookies', sync);
+    }, []);
+
+    const status =
+        choice === 'granted'
+            ? 'Sačuvano: analitika je prihvaćena.'
+            : choice === 'denied'
+              ? 'Sačuvano: neobavezni kolačići su odbijeni.'
+              : 'Izbor još nije sačuvan.';
+
+    return (
+        <div className="rounded-lg border border-ink/10 bg-white p-4 sm:p-5">
+            <p className="font-semibold text-ink">{status}</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+                <button
+                    type="button"
+                    onClick={() => window.drbrkicCookies?.deny()}
+                    className="inline-flex min-h-11 items-center rounded-[3px] border border-ink/20 px-4 text-[0.92rem] font-semibold text-ink transition-colors hover:border-teal-700 hover:text-teal-800"
+                >
+                    Odbij sve i povuci saglasnost
+                </button>
+                <button
+                    type="button"
+                    onClick={() => window.drbrkicCookies?.open()}
+                    className="inline-flex min-h-11 items-center rounded-[3px] bg-teal-700 px-4 text-[0.92rem] font-semibold text-white transition-colors hover:bg-teal-800"
+                >
+                    Podesi kolačiće
+                </button>
+            </div>
+        </div>
     );
 }
 
@@ -180,9 +227,10 @@ export default function PrivacyPolicy({ seo, pageHero }: { seo: SeoData; pageHer
                         <p>
                             <strong className="font-semibold text-ink">Analitika.</strong> {privacyCookies.analytics}
                         </p>
+                        <CookieControls />
                         <p>
-                            Pravni osnov za analitiku je vaša saglasnost. Zahtjev za povlačenje saglasnosti ili druga
-                            prava možete uputiti službeniku za zaštitu podataka na{' '}
+                            Pravni osnov za analitiku je vaša saglasnost. Odbijanje ili povlačenje briše sačuvani izbor
+                            za analitiku u ovom pregledniku. Zahtjev možete uputiti i službeniku za zaštitu podataka na{' '}
                             <a href="mailto:dpo@drbrkic.ba" className="font-semibold text-teal-700 hover:text-teal-900">
                                 dpo@drbrkic.ba
                             </a>

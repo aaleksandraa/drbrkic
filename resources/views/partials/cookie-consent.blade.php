@@ -98,8 +98,21 @@
             try { return localStorage.getItem(key); } catch (e) { return null; }
         }
 
+        function clearAnalyticsCookies() {
+            document.cookie.split(';').forEach(function (part) {
+                var name = part.split('=')[0].trim();
+                if (name !== '_ga' && name !== '_gid' && name !== '_gat' && name.indexOf('_ga_') !== 0) return;
+                var host = location.hostname;
+                [host, '.' + host.replace(/^www\./, '')].forEach(function (domain) {
+                    document.cookie = name + '=; Max-Age=0; path=/; domain=' + domain;
+                });
+                document.cookie = name + '=; Max-Age=0; path=/';
+            });
+        }
+
         function apply(choice) {
             try { localStorage.setItem(key, choice); } catch (e) {}
+            if (choice !== 'granted') clearAnalyticsCookies();
             if (window.gtag) {
                 window.gtag('consent', 'update', {
                     analytics_storage: choice,
@@ -112,6 +125,7 @@
                 });
             }
             root.hidden = true;
+            window.dispatchEvent(new CustomEvent('drbrkic-cookies'));
         }
 
         function open() {
@@ -119,9 +133,10 @@
             analytics.checked = current === 'granted';
             settings.hidden = current === null;
             save.hidden = current === null;
-            toggle.hidden = current !== null;
+            toggle.hidden = false;
             closeBtn.hidden = current === null;
             toggle.textContent = 'Podesi';
+            document.getElementById('ck-deny').textContent = current === 'granted' ? 'Povuci saglasnost' : 'Odbij neobavezne';
             root.hidden = false;
         }
 
@@ -136,7 +151,11 @@
             toggle.textContent = show ? 'Sakrij postavke' : 'Podesi';
         });
 
-        window.drbrkicCookies = { open: open };
+        window.drbrkicCookies = {
+            open: open,
+            deny: function () { apply('denied'); },
+            accept: function () { apply('granted'); }
+        };
         if (read() !== 'granted' && read() !== 'denied') open();
     })();
 </script>

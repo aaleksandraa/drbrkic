@@ -65,7 +65,7 @@ export const privacyUserRights = [
 
 export const privacyCookies = {
     intro:
-        'Web stranica drbrkic.ba koristi kolačiće. Neophodni kolačići omogućavaju rad stranice i ne traže saglasnost. Analitički kolačići uključuju se samo ako ih prihvatite. Saglasnost možete povući u bilo kojem trenutku preko linka „Postavke kolačića“ u podnožju stranice.',
+        'Web stranica drbrkic.ba koristi kolačiće. Neophodni kolačići omogućavaju rad stranice i ne traže saglasnost. Analitički kolačići uključuju se samo ako ih prihvatite. Saglasnost možete odbiti ili povući u bilo kojem trenutku, ovdje ili preko linka „Odbij sve kolačiće“ u podnožju stranice.',
     necessary:
         'Neophodni kolačići pamte sesiju, štite kontakt formu od zloupotrebe i čuvaju vaš izbor o kolačićima. Bez njih stranica ne može ispravno raditi.',
     analytics:

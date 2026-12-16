@@ -6,7 +6,7 @@ import SocialIcons from '@/components/SocialIcons';
 
 declare global {
     interface Window {
-        drbrkicCookies?: { open: () => void };
+        drbrkicCookies?: { open: () => void; deny: () => void; accept: () => void };
     }
 }
 
@@ -122,6 +122,16 @@ export default function Footer() {
                             className="transition-colors hover:text-white"
                         >
                             Postavke kolačića
+                        </button>
+                        <span aria-hidden="true" className="text-white/25">
+                            ·
+                        </span>
+                        <button
+                            type="button"
+                            onClick={() => window.drbrkicCookies?.deny()}
+                            className="transition-colors hover:text-white"
+                        >
+                            Odbij sve kolačiće
                         </button>
                         <span aria-hidden="true" className="text-white/25">
                             ·
