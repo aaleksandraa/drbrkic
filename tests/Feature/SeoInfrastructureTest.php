@@ -106,8 +106,9 @@ class SeoInfrastructureTest extends TestCase
         $response->assertSee('WebSite', false);
         $response->assertSee('/llms.txt', false);
         $response->assertDontSee('googletagmanager.com/gtag/js', false);
-        $response->assertSee('Vaš izbor o kolačićima', false);
+        $response->assertSee('Kolačići', false);
         $response->assertSee('Odbij neobavezne', false);
+        $response->assertSee('id="ck-analytics" type="checkbox" checked', false);
         $response->assertHeader('X-Content-Type-Options', 'nosniff');
         $response->assertHeader('X-Frame-Options', 'SAMEORIGIN');
         $response->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
