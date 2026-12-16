@@ -1,0 +1,20 @@
+---
+description: After every finished change, deploy it to the live Plesk server
+alwaysApply: true
+---
+
+# Uvijek prebaci na server
+
+Nakon commita i pusha, odmah prebaci izmjenu na produkciju. Ne čekaj da korisnik to posebno zatraži.
+
+- Server: `root@138.201.248.252`
+- Aplikacija: `/var/www/vhosts/drbrkic.ba/laravel`
+- PHP: `/opt/plesk/php/8.3/bin/php`
+- Vlasnik fajlova: `drbrkic.ba_scpe1agnww:psacln`
+
+Ne diraj na serveru `.env`, `database/database.sqlite` ni postojeći sadržaj u `storage`. Nikad `migrate:fresh` i nikad brisanje cijelog `laravel` direktorija.
+
+- Blade ili PHP: `scp` samo izmijenjene fajlove na istu putanju, zatim `view:clear`, `view:cache` i `chown` na te fajlove i na `storage/framework/views`.
+- Frontend (`resources/js`, `resources/css`): lokalno `npm run build`, pa `scp` novog `public/build/manifest.json` i asseta na koje manifest pokazuje.
+- `composer.lock` ili nove migracije: `composer install --no-dev` i `php artisan migrate --force`.
+- Poslije toga provjeri `https://drbrkic.ba` da izmjena stvarno izlazi u odgovoru.
