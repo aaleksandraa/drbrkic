@@ -72,7 +72,7 @@ export default function SeoSettings({ channels, links, seo }: SeoSettingsProps) 
                     >
                         <h2 className="font-display text-xl font-bold text-ink">Google Analytics</h2>
                         <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-soft">
-                            Measurement ID iz Analyticsa (Admin, Data streams) ili GTM container. Ako su oba popunjena, učitava se samo Tag Manager da se posjeta ne broji dvaput. Tag se ne pali dok posjetilac ne prihvati analitiku.
+                            Measurement ID iz Analyticsa (Admin, Data streams) ili GTM container. Ako su oba popunjena, učitava se samo Tag Manager da se posjeta ne broji dvaput. Tag se pali čim posjetilac otvori stranicu i gasi se ako odbije analitiku.
                         </p>
 
                         <Field

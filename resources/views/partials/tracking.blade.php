@@ -10,9 +10,9 @@
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         (function () {
-            var choice = 'denied';
+            var choice = 'granted';
             try {
-                if (localStorage.getItem('drbrkic-analytics') === 'granted') choice = 'granted';
+                if (localStorage.getItem('drbrkic-analytics') === 'denied') choice = 'denied';
             } catch (e) {}
             gtag('consent', 'default', {
                 analytics_storage: choice,
@@ -21,8 +21,7 @@
                 ad_personalization: 'denied',
                 functionality_storage: 'denied',
                 personalization_storage: 'denied',
-                security_storage: 'granted',
-                wait_for_update: 500
+                security_storage: 'granted'
             });
         })();
     </script>

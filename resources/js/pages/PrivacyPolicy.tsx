@@ -229,7 +229,7 @@ export default function PrivacyPolicy({ seo, pageHero }: { seo: SeoData; pageHer
                         </p>
                         <CookieControls />
                         <p>
-                            Pravni osnov za analitiku je vaša saglasnost. Odbijanje ili povlačenje briše sačuvani izbor
+                            Analitika je uključena čim se stranica otvori. Odbijanje ili povlačenje je gasi i briše sačuvani izbor
                             za analitiku u ovom pregledniku. Zahtjev možete uputiti i službeniku za zaštitu podataka na{' '}
                             <a href="mailto:dpo@drbrkic.ba" className="font-semibold text-teal-700 hover:text-teal-900">
                                 dpo@drbrkic.ba
