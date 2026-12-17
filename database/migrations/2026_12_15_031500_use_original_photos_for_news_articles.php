@@ -8,7 +8,6 @@ return new class extends Migration
     /** @var array<string, array{0: string, 1: string}> slug => [placeholder crop, original photo] */
     private array $photos = [
         'limfna-drenaza-gordana-kolb' => ['mreza', '/images/blog/limfna-drenaza-gordana-kolb-800x600.jpg'],
-        'ekspertni-4d-ultrazvuk' => ['mreza', '/images/blog/ekspertni-4d-ultrazvuk-800x600.jpg'],
         'dolazak-dr-zlatan-markovic-ginekolog' => ['fasada', '/images/blog/ginekolog-dr-zlatan-markovic-800x600.jpg'],
         'nova-usluga-dexa-denzitometrija' => ['detalj', '/images/blog/dexa-snimanje-800x600.jpg'],
     ];

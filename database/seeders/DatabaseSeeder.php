@@ -647,17 +647,6 @@ class DatabaseSeeder extends Seeder
                 'is_featured' => true,
             ],
             [
-                'title' => 'Novo: Ekspertni 4D ultrazvuk',
-                'slug' => 'ekspertni-4d-ultrazvuk',
-                'category' => 'Nova usluga',
-                'department' => 'radiologija',
-                'excerpt' => 'Najsavremenija 4D ultrazvučna dijagnostika sada dostupna u našoj ustanovi.',
-                'body' => "Najsavremenija 4D ultrazvučna dijagnostika sada dostupna u našoj ustanovi.\n\n".$disclaimer,
-                'image_path' => '/images/blog/ekspertni-4d-ultrazvuk-800x600.jpg',
-                'published_at' => '2026-03-28 09:00:00',
-                'is_featured' => true,
-            ],
-            [
                 'title' => 'Dolazak ginekologa dr Zlatana Markovića',
                 'slug' => 'dolazak-dr-zlatan-markovic-ginekolog',
                 'category' => 'Dolasci specijalista',
