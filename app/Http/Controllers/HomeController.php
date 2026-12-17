@@ -124,9 +124,7 @@ class HomeController extends Controller
     private function upcomingVisits(): array
     {
         return SpecialistVisit::upcoming()
-            ->where('show_on_home', 1)
             ->with(['department:id,name,slug', 'news:id,slug,status'])
-            ->limit(6)
             ->get()
             ->map(fn ($v) => $v->toFrontend())
             ->all();

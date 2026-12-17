@@ -3,8 +3,6 @@ import { ArrowRightIcon } from '@/components/home-v2/icons';
 import { countdownLabel, useClinicToday } from '@/components/home-v3/visits';
 import { phoneHref, visitTimeLabel, type SharedProps, type SpecialistVisitItem } from '@/types';
 
-const MAX_ROWS = 6;
-
 const shortDate = (visit: SpecialistVisitItem) => `${Number(visit.day)}. ${visit.month.toLowerCase()}.`;
 
 export default function VisitsTableV3({ visits }: { visits: SpecialistVisitItem[] }) {
@@ -29,7 +27,7 @@ export default function VisitsTableV3({ visits }: { visits: SpecialistVisitItem[
 
             {visits.length > 0 ? (
                 <ul className="mt-4 border-y border-ink/10">
-                    {visits.slice(0, MAX_ROWS).map((visit) => {
+                    {visits.map((visit) => {
                         const countdown = countdownLabel(visit.date, today);
                         const soon = countdown === 'Danas' || countdown === 'Sutra';
 
