@@ -13,8 +13,6 @@ class SpecialistVisitsDecember2026Seeder extends Seeder
         $specialist = Department::query()->where('slug', 'specijalisticki-pregledi')->value('id');
         $fizijatrija = Department::query()->where('slug', 'fizijatrija')->value('id');
 
-        $full = 'Svi termini popunjeni';
-
         $rows = [
             ['Dr Mitrović', 'Pulmolog', '2026-12-16', '14:30'],
             ['Dr Milovan Savić', 'Neuropsihijatar', '2026-12-16', null],
@@ -23,30 +21,43 @@ class SpecialistVisitsDecember2026Seeder extends Seeder
             ['Dr Stanković', 'Gastroenterolog', '2026-12-17', '15:00'],
             ['Dr Perica Milaković', 'Neurohirurg', '2026-12-17', '15:00'],
             ['Dr Gostić', 'Vaskularni hirurg', '2026-12-18', '09:00'],
+            ['Dr Cvijanović', 'Urolog', '2026-12-18', '14:00'],
             ['Dr Svetozar Krivokuća', 'Kardiolog', '2026-12-18', null],
-            ['Prof. dr Almasa Kapidžić', 'Neuropsihijatar', '2026-12-19', null, 'EEG i pregled'],
-            ['Dr Mirjana Radojčić', 'Reumatolog', '2026-12-20', null, $full],
-            ['Dr Nenad Laketić', 'Nuklearna medicina', '2026-12-20', null, $full],
             ['Dr Jovica Mišić', 'Hirurg', '2026-12-21', '09:00'],
             ['Dr Papić', 'Ortoped', '2026-12-25', '08:30'],
-            ['Dr Larisa Vasiljević', 'Ginekolog', '2026-12-27', null, $full],
+            ['Prof. dr Almasa Kapidžić', 'Neuropsihijatar', '2026-12-26', null, 'EEG i pregled'],
+            ['Dr Mirjana Radojčić', 'Reumatolog', '2026-12-26', null],
+            ['Dr Nenad Laketić', 'Nuklearna medicina', '2026-12-26', null],
+            ['Dr Larisa Vasiljević', 'Kardiolog', '2026-12-27', null],
         ];
 
-        foreach ($rows as $i => [$doctor, $specialty, $date, $start]) {
-            $note = $rows[$i][4] ?? null;
+        foreach ($rows as $i => $row) {
+            [$doctor, $specialty, $date, $start] = $row;
 
-            SpecialistVisit::updateOrCreate(
-                ['doctor_name' => $doctor, 'visit_date' => $date, 'start_time' => $start],
-                [
-                    'specialty' => $specialty,
-                    'end_time' => null,
-                    'note' => $note,
-                    'department_id' => $rows[$i][5] ?? $specialist,
-                    'sort_order' => 100 + $i,
-                    'is_active' => 1,
-                    'show_on_home' => $note !== $full,
-                ],
-            );
+            $existing = SpecialistVisit::query()
+                ->where('doctor_name', $doctor)
+                ->whereBetween('visit_date', ['2026-12-01', '2026-12-31'])
+                ->orderBy('id')
+                ->first();
+
+            $payload = [
+                'doctor_name' => $doctor,
+                'specialty' => $specialty,
+                'visit_date' => $date,
+                'start_time' => $start,
+                'end_time' => null,
+                'note' => $row[4] ?? null,
+                'department_id' => $row[5] ?? $specialist,
+                'sort_order' => 100 + $i,
+                'is_active' => 1,
+                'show_on_home' => 1,
+            ];
+
+            if ($existing) {
+                $existing->update($payload);
+            } else {
+                SpecialistVisit::query()->create($payload);
+            }
         }
     }
-}
+};
