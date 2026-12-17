@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Models\Redirect;
+use App\Support\LegacyRedirect;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -23,7 +24,19 @@ class HandleRedirects
             }
         }
 
-        return $next($request);
+        $response = $next($request);
+
+        if ($response->getStatusCode() !== 404 || (! $request->isMethod('GET') && ! $request->isMethod('HEAD'))) {
+            return $response;
+        }
+
+        if ($request->is('admin', 'admin/*')) {
+            return $response;
+        }
+
+        $target = LegacyRedirect::target($request->path());
+
+        return $target ? redirect($target, 301) : $response;
     }
 
     /**

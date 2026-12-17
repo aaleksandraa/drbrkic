@@ -129,7 +129,8 @@ class SeoInfrastructureTest extends TestCase
         $this->get('/v1')->assertOk()->assertSee('noindex, nofollow', false);
         $this->get('/v2')->assertOk()->assertSee('noindex, nofollow', false);
         $this->get('/v3')->assertRedirect('/');
-        $this->get('/nema-ove-stranice')->assertNotFound()->assertSee('noindex, nofollow', false);
+        $this->get('/nema-ove-stranice')->assertRedirect('/');
+        $this->get('/nema-ove-stranice.jpg')->assertNotFound()->assertSee('noindex, nofollow', false);
     }
 
     public function test_analytics_and_search_console_can_be_saved_in_admin(): void
