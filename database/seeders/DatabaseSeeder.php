@@ -78,7 +78,7 @@ class DatabaseSeeder extends Seeder
 
         foreach ([
             'ga4_id' => '',
-            'gtm_id' => '',
+            'gtm_id' => 'GTM-NG98B442',
             'gsc_verification' => '',
         ] as $key => $value) {
             SiteSetting::firstOrCreate(['key' => $key], ['value' => $value]);

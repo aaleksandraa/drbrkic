@@ -69,7 +69,7 @@ export const privacyCookies = {
     necessary:
         'Neophodni kolačići pamte sesiju, štite kontakt formu od zloupotrebe i čuvaju vaš izbor o kolačićima. Bez njih stranica ne može ispravno raditi.',
     analytics:
-        'Analitički kolačići (Google Analytics) pomažu nam da vidimo koje su stranice posjećene, bez oglasa i bez prodaje podataka. IP adresa se anonimizira. Ovi kolačići se postavljaju samo uz vašu saglasnost.',
+        'Analitički kolačići (Google Analytics putem Google Tag Managera) pomažu nam da vidimo koje su stranice posjećene, bez oglasa i bez prodaje podataka. IP adresa se anonimizira. Ovi kolačići se postavljaju samo uz vašu saglasnost.',
 };
 
 export const privacyDisclosureCases = [

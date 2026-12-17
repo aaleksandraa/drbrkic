@@ -42,7 +42,7 @@
                 <span class="ck-switch" aria-hidden="true"></span>
                 <span class="ck-row-copy">
                     <strong>Analitika</strong>
-                    <span>Google Analytics, anonimna IP adresa, bez oglasa.</span>
+                    <span>Google Analytics putem Tag Managera, anonimna IP adresa, bez oglasa.</span>
                 </span>
             </label>
             <button type="button" id="ck-save" class="ck-primary" hidden>Sačuvaj izbor</button>
