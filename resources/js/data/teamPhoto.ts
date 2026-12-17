@@ -26,7 +26,7 @@ function member(data: TeamMember): TeamMember {
 export const teamMembers: TeamMember[] = [
     member({
         id: 'person-01',
-        name: 'Član tima',
+        name: '',
         title: 'ZU SC Dr Brkić',
         profileUrl: null,
         maskSrc: '/images/grupnaSlika/1.png?v=4',
@@ -38,7 +38,7 @@ export const teamMembers: TeamMember[] = [
     }),
     member({
         id: 'person-02',
-        name: 'Član tima',
+        name: '',
         title: 'ZU SC Dr Brkić',
         profileUrl: null,
         maskSrc: '/images/grupnaSlika/2.png?v=4',
@@ -51,7 +51,7 @@ export const teamMembers: TeamMember[] = [
     }),
     member({
         id: 'person-03',
-        name: 'Član tima',
+        name: '',
         title: 'ZU SC Dr Brkić',
         profileUrl: null,
         maskSrc: '/images/grupnaSlika/3.png?v=4',
@@ -64,7 +64,7 @@ export const teamMembers: TeamMember[] = [
     }),
     member({
         id: 'person-04',
-        name: 'Član tima',
+        name: '',
         title: 'ZU SC Dr Brkić',
         profileUrl: null,
         maskSrc: '/images/grupnaSlika/4.png?v=4',
@@ -76,7 +76,7 @@ export const teamMembers: TeamMember[] = [
     }),
     member({
         id: 'person-05',
-        name: 'Član tima',
+        name: '',
         title: 'ZU SC Dr Brkić',
         profileUrl: null,
         maskSrc: '/images/grupnaSlika/5.png?v=4',
@@ -92,7 +92,7 @@ export const teamMembers: TeamMember[] = [
     }),
     member({
         id: 'person-06',
-        name: 'Član tima',
+        name: '',
         title: 'ZU SC Dr Brkić',
         profileUrl: null,
         maskSrc: '/images/grupnaSlika/6.png?v=4',
@@ -104,7 +104,7 @@ export const teamMembers: TeamMember[] = [
     }),
     member({
         id: 'person-07',
-        name: 'Član tima',
+        name: '',
         title: 'ZU SC Dr Brkić',
         profileUrl: null,
         maskSrc: '/images/grupnaSlika/7.png?v=4',
@@ -119,8 +119,8 @@ export const teamMembers: TeamMember[] = [
     }),
     member({
         id: 'person-08',
-        name: 'Član tima',
-        title: 'ZU SC Dr Brkić',
+        name: 'Vladimir Protić',
+        title: 'Fizijatar',
         profileUrl: null,
         maskSrc: '/images/grupnaSlika/8.png?v=4',
         layer: 'front',
@@ -131,7 +131,7 @@ export const teamMembers: TeamMember[] = [
     }),
     member({
         id: 'person-09',
-        name: 'Član tima',
+        name: '',
         title: 'ZU SC Dr Brkić',
         profileUrl: null,
         maskSrc: '/images/grupnaSlika/9.png?v=4',
@@ -169,7 +169,7 @@ export const teamMembers: TeamMember[] = [
     }),
     member({
         id: 'person-12',
-        name: 'Član tima',
+        name: '',
         title: 'ZU SC Dr Brkić',
         profileUrl: null,
         maskSrc: '/images/grupnaSlika/12.png?v=4',
@@ -183,7 +183,7 @@ export const teamMembers: TeamMember[] = [
     }),
     member({
         id: 'person-13',
-        name: 'Član tima',
+        name: '',
         title: 'ZU SC Dr Brkić',
         profileUrl: null,
         maskSrc: '/images/grupnaSlika/13.png?v=4',
@@ -198,7 +198,7 @@ export const teamMembers: TeamMember[] = [
     }),
     member({
         id: 'person-14',
-        name: 'Član tima',
+        name: '',
         title: 'ZU SC Dr Brkić',
         profileUrl: null,
         maskSrc: '/images/grupnaSlika/14.png?v=4',
@@ -210,7 +210,7 @@ export const teamMembers: TeamMember[] = [
     }),
     member({
         id: 'person-15',
-        name: 'Član tima',
+        name: '',
         title: 'ZU SC Dr Brkić',
         profileUrl: null,
         maskSrc: '/images/grupnaSlika/15.png?v=4',
@@ -223,7 +223,7 @@ export const teamMembers: TeamMember[] = [
     }),
     member({
         id: 'person-16',
-        name: 'Član tima',
+        name: '',
         title: 'ZU SC Dr Brkić',
         profileUrl: null,
         maskSrc: '/images/grupnaSlika/16.png?v=4',
@@ -235,8 +235,8 @@ export const teamMembers: TeamMember[] = [
     }),
     member({
         id: 'person-17',
-        name: 'Član tima',
-        title: 'ZU SC Dr Brkić',
+        name: 'Milica Delić',
+        title: 'Referent za evidencije',
         profileUrl: null,
         maskSrc: '/images/grupnaSlika/17.png?v=4',
         layer: 'front',
@@ -247,7 +247,7 @@ export const teamMembers: TeamMember[] = [
     }),
     member({
         id: 'person-18',
-        name: 'Član tima',
+        name: '',
         title: 'ZU SC Dr Brkić',
         profileUrl: null,
         maskSrc: '/images/grupnaSlika/18.png?v=4',

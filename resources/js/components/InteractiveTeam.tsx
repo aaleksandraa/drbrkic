@@ -65,7 +65,7 @@ export default function InteractiveTeam() {
                                 className={`interactive-team__person ${member.profileUrl ? 'cursor-pointer' : 'cursor-default'}`}
                                 role={member.profileUrl ? 'link' : 'button'}
                                 tabIndex={0}
-                                aria-label={`${member.name}, ${member.title}${member.profileUrl ? ', otvori profil' : ''}`}
+                                aria-label={[member.name, member.title, member.profileUrl ? 'otvori profil' : ''].filter(Boolean).join(', ')}
                                 onMouseEnter={() => {
                                     setActiveId(member.id);
                                     if (member.profileUrl) router.prefetch(member.profileUrl);
@@ -123,8 +123,12 @@ export default function InteractiveTeam() {
                         }}
                     >
                         <p className="meta-label text-teal-700">Naš tim</p>
-                        <p className="mt-1 font-display text-[1.05rem] font-semibold leading-snug text-ink">{active.name}</p>
-                        <p className="mt-0.5 text-[0.82rem] leading-snug text-ink-soft">{active.title}</p>
+                        {active.name ? (
+                            <p className="mt-1 font-display text-[1.05rem] font-semibold leading-snug text-ink">{active.name}</p>
+                        ) : null}
+                        {active.title ? (
+                            <p className={`${active.name ? 'mt-0.5' : 'mt-1'} text-[0.82rem] leading-snug text-ink-soft`}>{active.title}</p>
+                        ) : null}
                         {active.profileUrl && (
                             <p className="mt-2 text-[0.75rem] font-semibold text-teal-700">Pogledajte profil →</p>
                         )}
@@ -135,8 +139,8 @@ export default function InteractiveTeam() {
             <div className="mt-4 min-h-[3.4rem] border-l-2 border-teal-600 pl-4" aria-live="polite">
                 {active ? (
                     <>
-                        <p className="font-display text-[1.05rem] font-semibold text-ink">{active.name}</p>
-                        <p className="text-[0.88rem] text-ink-soft">{active.title}</p>
+                        {active.name ? <p className="font-display text-[1.05rem] font-semibold text-ink">{active.name}</p> : null}
+                        {active.title ? <p className="text-[0.88rem] text-ink-soft">{active.title}</p> : null}
                         {active.profileUrl && (
                             <Link
                                 href={active.profileUrl}
