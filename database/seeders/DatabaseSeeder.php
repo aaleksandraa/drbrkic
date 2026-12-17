@@ -554,7 +554,7 @@ class DatabaseSeeder extends Seeder
                 'department' => 'radiologija',
                 'name' => 'Dr Nebojša Radojčić',
                 'slug' => 'nebojsa-radojcic',
-                'photo_path' => null,
+                'photo_path' => '/images/tim/dr-nebojsa-radojcic.jpg',
                 'title' => 'Specijalista radiologije',
                 'specialty' => 'Radiologija',
                 'experience' => 'od 2012. godine',
