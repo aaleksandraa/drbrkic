@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Department;
 use App\Models\Doctor;
+use App\Support\ConsultingSpecialists;
 use App\Support\DepartmentHero;
 use App\Support\Seo;
 use Inertia\Inertia;
@@ -38,6 +39,7 @@ class DoctorController extends Controller
             'pageHero' => DepartmentHero::default(),
             'doctors' => $doctors,
             'departments' => $departments,
+            'consultants' => ConsultingSpecialists::roster(),
             'seo' => Seo::make(
                 title: 'Doktori i specijalisti ZU SC Dr Brkić Doboj',
                 description: 'Pregledajte medicinski tim ZU SC Dr Brkić po odjeljenjima, specijalnostima i uslugama.',

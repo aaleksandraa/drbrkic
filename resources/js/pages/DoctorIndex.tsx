@@ -5,14 +5,21 @@ import PageHero from '@/components/PageHero';
 import DoctorPortrait, { doctorCrop } from '@/components/DoctorPortrait';
 import type { HomeDoctor, NavItem, SeoData, ServiceHeroPhoto } from '@/types';
 
+interface Consultant {
+    name: string;
+    title: string;
+    focus: string | null;
+}
+
 interface DoctorIndexProps {
     doctors: (HomeDoctor & { shortBio: string | null })[];
     departments: NavItem[];
+    consultants: Consultant[];
     seo: SeoData;
     pageHero: ServiceHeroPhoto;
 }
 
-export default function DoctorIndex({ doctors, departments, seo, pageHero }: DoctorIndexProps) {
+export default function DoctorIndex({ doctors, departments, consultants, seo, pageHero }: DoctorIndexProps) {
     const [filter, setFilter] = useState<string | null>(null);
     const filtered = filter ? doctors.filter((d) => d.department?.slug === filter) : doctors;
 
@@ -112,6 +119,49 @@ export default function DoctorIndex({ doctors, departments, seo, pageHero }: Doc
                         <p className="font-display text-xl font-semibold text-ink">Nema rezultata za odabrani filter.</p>
                         <p className="mt-2 text-ink-soft">Promijenite odjeljenje.</p>
                     </div>
+                )}
+
+                {consultants.length > 0 && (
+                    <section aria-labelledby="specijalisti" className="mt-16 border-t border-ink/10 pt-12">
+                        <div className="flex flex-wrap items-end justify-between gap-4">
+                            <div>
+                                <h2 id="specijalisti" className="font-display text-2xl font-bold text-ink">
+                                    Specijalistički pregledi
+                                </h2>
+                                <p className="mt-3 max-w-3xl text-[0.95rem] leading-relaxed text-ink-soft">
+                                    Konsultativne preglede obavljaju specijalisti iz navedenih oblasti. Termini se objavljuju prema rasporedu dolazaka.
+                                </p>
+                            </div>
+                            <Link
+                                href="/novosti"
+                                className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-teal-700 px-5 py-3 text-[0.92rem] font-semibold text-white transition-colors hover:bg-teal-800"
+                            >
+                                Pogledaj dolaske
+                                <svg aria-hidden="true" viewBox="0 0 24 12" className="h-2.5 w-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6">
+                                    <path d="M0 6h22M17 1l5 5-5 5" />
+                                </svg>
+                            </Link>
+                        </div>
+                        <ol className="mt-6 border-t border-ink/12">
+                            {consultants.map((consultant, i) => (
+                                <li
+                                    key={`${consultant.name}-${consultant.title}`}
+                                    className="grid grid-cols-[auto_1fr] items-baseline gap-x-5 border-b border-ink/12 py-4"
+                                >
+                                    <span className="meta-label tabular-nums text-teal-600">{String(i + 1).padStart(2, '0')}</span>
+                                    <div>
+                                        <span className="font-display text-[1.08rem] font-semibold text-ink">{consultant.name}</span>
+                                        <span className="mt-0.5 block text-[0.9rem] text-ink-soft">{consultant.title}</span>
+                                        {consultant.focus && (
+                                            <span className="mt-1 inline-block text-[0.78rem] font-medium uppercase tracking-[0.08em] text-teal-700">
+                                                {consultant.focus}
+                                            </span>
+                                        )}
+                                    </div>
+                                </li>
+                            ))}
+                        </ol>
+                    </section>
                 )}
             </div>
         </SiteLayout>
