@@ -18,9 +18,12 @@ class SpecialistVisitsDecember2026Seeder extends Seeder
             ['Dr Milovan Savić', 'Neuropsihijatar', '2026-12-16', null],
             ['Dr Pero Nakić', 'Hirurg', '2026-12-17', '11:00'],
             ['Dr Sanja Stankić', 'Fizijatar', '2026-12-17', '14:30', null, $fizijatrija],
+            ['Dr Sanja Stankić', 'Fizijatar', '2026-12-21', '08:30', null, $fizijatrija],
+            ['Dr Sanja Stankić', 'Fizijatar', '2026-12-24', '08:30', null, $fizijatrija],
             ['Dr Stanković', 'Gastroenterolog', '2026-12-17', '15:00'],
             ['Dr Perica Milaković', 'Neurohirurg', '2026-12-17', '15:00'],
             ['Dr Gostić', 'Vaskularni hirurg', '2026-12-18', '09:00'],
+            ['Dr Gostić', 'Vaskularni hirurg', '2026-12-28', '15:00'],
             ['Dr Cvijanović', 'Urolog', '2026-12-18', '14:00'],
             ['Dr Svetozar Krivokuća', 'Kardiolog', '2026-12-18', null],
             ['Dr Jovica Mišić', 'Hirurg', '2026-12-21', '09:00'],
@@ -36,7 +39,7 @@ class SpecialistVisitsDecember2026Seeder extends Seeder
 
             $existing = SpecialistVisit::query()
                 ->where('doctor_name', $doctor)
-                ->whereBetween('visit_date', ['2026-12-01', '2026-12-31'])
+                ->whereDate('visit_date', $date)
                 ->orderBy('id')
                 ->first();
 
