@@ -13,7 +13,7 @@ return new class extends Migration
         $rows = [
             ['Dr Svetozar Krivokuća', 'Kardiolog', '2026-12-24 00:00:00', '14:00', null, 117],
             ['Dr Perica Milaković', 'Neurohirurg', '2026-12-25 00:00:00', '10:00', null, 118],
-            ['Prof. Zdenka Krivokuća', 'TCCD', '2026-12-30 00:00:00', '09:00', null, 119],
+            ['Prof. Zdenka Krivokuća', 'Kolor dopler krvnih sudova glave i vrata (TCCD)', '2026-12-30 00:00:00', '09:00', null, 119],
         ];
 
         foreach ($rows as [$doctor, $specialty, $date, $start, $note, $sort]) {

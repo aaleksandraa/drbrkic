@@ -34,7 +34,7 @@ class SpecialistVisitsDecember2026Seeder extends Seeder
             ['Dr Mirjana Radojčić', 'Reumatolog', '2026-12-26', null],
             ['Dr Nenad Laketić', 'Nuklearna medicina', '2026-12-26', null],
             ['Dr Larisa Vasiljević', 'Kardiolog', '2026-12-27', null],
-            ['Prof. Zdenka Krivokuća', 'TCCD', '2026-12-30', '09:00'],
+            ['Prof. Zdenka Krivokuća', 'Kolor dopler krvnih sudova glave i vrata (TCCD)', '2026-12-30', '09:00'],
         ];
 
         foreach ($rows as $i => $row) {
