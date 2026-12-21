@@ -86,18 +86,29 @@ export default function DepartmentShow({ department, otherDepartments, seo }: De
 
                         {department.consultants && department.consultants.roster.length > 0 && (
                             <section aria-labelledby="specijalisti" className="mt-12">
-                                <h2 id="specijalisti" className="font-display text-2xl font-bold text-ink">Specijalisti</h2>
+                                <div className="flex flex-wrap items-end justify-between gap-4">
+                                    <h2 id="specijalisti" className="font-display text-2xl font-bold text-ink">Specijalisti</h2>
+                                    <Link
+                                        href="/novosti"
+                                        className="inline-flex shrink-0 items-center gap-2 text-[0.9rem] font-semibold text-teal-700 transition-colors hover:text-teal-900"
+                                    >
+                                        Pogledaj dolaske
+                                        <svg aria-hidden="true" viewBox="0 0 24 12" className="h-2.5 w-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5">
+                                            <path d="M0 6h22M17 1l5 5-5 5" />
+                                        </svg>
+                                    </Link>
+                                </div>
                                 <p className="mt-3 max-w-3xl text-[0.95rem] leading-relaxed text-ink-soft">
-                                    Konsultativne preglede obavljaju specijalisti iz navedenih oblasti. Termini se objavljuju prema rasporedu dolazaka, a zakazivanje je obavezno preko recepcije.
+                                    Konsultativne preglede obavljaju specijalisti iz navedenih oblasti. Desno je prikazan sljedeći objavljeni dolazak; kompletan raspored je na stranici novosti.
                                 </p>
                                 <ol className="mt-6 border-t border-ink/12">
                                     {department.consultants.roster.map((consultant, i) => (
                                         <li
                                             key={`${consultant.name}-${consultant.title}`}
-                                            className="grid grid-cols-[auto_1fr] items-baseline gap-x-5 border-b border-ink/12 py-4"
+                                            className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-baseline gap-x-5 border-b border-ink/12 py-4 sm:gap-x-8"
                                         >
                                             <span className="meta-label tabular-nums text-teal-600">{String(i + 1).padStart(2, '0')}</span>
-                                            <div>
+                                            <div className="min-w-0">
                                                 <span className="font-display text-[1.08rem] font-semibold text-ink">{consultant.name}</span>
                                                 <span className="mt-0.5 block text-[0.9rem] text-ink-soft">{consultant.title}</span>
                                                 {consultant.focus && (
@@ -106,6 +117,16 @@ export default function DepartmentShow({ department, otherDepartments, seo }: De
                                                     </span>
                                                 )}
                                             </div>
+                                            {consultant.nextVisitLabel && consultant.nextVisitDate ? (
+                                                <time
+                                                    dateTime={consultant.nextVisitDate}
+                                                    className="shrink-0 text-right text-[0.88rem] font-semibold tabular-nums text-teal-700 sm:text-[0.92rem]"
+                                                >
+                                                    {consultant.nextVisitLabel}
+                                                </time>
+                                            ) : (
+                                                <span className="shrink-0 text-[0.85rem] text-ink-faint">—</span>
+                                            )}
                                         </li>
                                     ))}
                                 </ol>

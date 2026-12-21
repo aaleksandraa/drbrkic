@@ -2,6 +2,8 @@
 
 namespace App\Support;
 
+use App\Models\SpecialistVisit;
+
 class ConsultingSpecialists
 {
     /**
@@ -43,7 +45,7 @@ class ConsultingSpecialists
     }
 
     /**
-     * @return array{roster: list<array{name: string, title: string, focus: string|null}>, fields: list<string>}|null
+     * @return array{roster: list<array{name: string, title: string, focus: string|null, specialty: string|null, nextVisitDate: string|null, nextVisitLabel: string|null}>, fields: list<string>}|null
      */
     public static function forDepartment(string $slug): ?array
     {
@@ -52,8 +54,102 @@ class ConsultingSpecialists
         }
 
         return [
-            'roster' => self::roster(),
+            'roster' => self::mergedRoster(),
             'fields' => self::fields(),
         ];
+    }
+
+    /**
+     * @return list<array{name: string, title: string, focus: string|null, specialty: string|null, nextVisitDate: string|null, nextVisitLabel: string|null}>
+     */
+    private static function mergedRoster(): array
+    {
+        /** @var array<string, array{name: string, title: string, focus: string|null, specialty: string|null, nextVisitDate: string|null, nextVisitLabel: string|null}> $merged */
+        $merged = [];
+
+        $visits = SpecialistVisit::upcoming()
+            ->orderBy('visit_date')
+            ->orderBy('start_time')
+            ->get();
+
+        foreach ($visits as $visit) {
+            $name = $visit->doctor_name;
+            if (! is_string($name) || trim($name) === '') {
+                continue;
+            }
+
+            if (isset($merged[$name])) {
+                continue;
+            }
+
+            $merged[$name] = [
+                'name' => $name,
+                'title' => self::titleForVisit($visit),
+                'focus' => $visit->note,
+                'specialty' => $visit->specialty,
+                'nextVisitDate' => $visit->visit_date->toDateString(),
+                'nextVisitLabel' => $visit->visit_date->format('d.m.'),
+            ];
+        }
+
+        $visitNames = array_keys($merged);
+
+        foreach (self::roster() as $entry) {
+            if (self::rosterEntryCoveredByVisits($entry['name'], $visitNames)) {
+                continue;
+            }
+
+            if (isset($merged[$entry['name']])) {
+                continue;
+            }
+
+            $merged[$entry['name']] = [
+                'name' => $entry['name'],
+                'title' => $entry['title'],
+                'focus' => $entry['focus'],
+                'specialty' => null,
+                'nextVisitDate' => null,
+                'nextVisitLabel' => null,
+            ];
+        }
+
+        return collect($merged)
+            ->values()
+            ->sortBy(fn (array $row) => [
+                $row['nextVisitDate'] === null ? 1 : 0,
+                $row['nextVisitDate'] ?? '9999-99-99',
+                mb_strtolower($row['name']),
+            ])
+            ->values()
+            ->all();
+    }
+
+    private static function titleForVisit(SpecialistVisit $visit): string
+    {
+        $specialty = trim((string) ($visit->specialty ?? ''));
+
+        return $specialty !== '' ? $specialty : 'Specijalista';
+    }
+
+    /** @param  list<string>  $visitDoctorNames */
+    private static function rosterEntryCoveredByVisits(string $staticName, array $visitDoctorNames): bool
+    {
+        $staticSurname = self::surnameKey($staticName);
+
+        foreach ($visitDoctorNames as $visitName) {
+            if (self::surnameKey($visitName) === $staticSurname) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static function surnameKey(string $name): string
+    {
+        $parts = preg_split('/\s+/u', trim($name)) ?: [];
+        $last = $parts ? (string) end($parts) : $name;
+
+        return mb_strtolower($last);
     }
 }

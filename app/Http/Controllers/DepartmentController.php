@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Department;
 use App\Models\Doctor;
-use App\Models\SpecialistVisit;
 use App\Support\ConsultingSpecialists;
 use App\Support\DepartmentHero;
 use App\Support\ImagingPreparation;
@@ -51,15 +50,7 @@ class DepartmentController extends Controller
                 'services' => $department->services->map->only(['name', 'slug', 'summary', 'label'])->values(),
                 'doctors' => $doctors->map->toListItem()->values(),
                 'consultants' => ConsultingSpecialists::forDepartment($department->slug),
-                'upcomingVisits' => $department->slug === 'specijalisticki-pregledi'
-                    ? SpecialistVisit::upcoming()
-                        ->where('department_id', $department->id)
-                        ->with(['department:id,name,slug', 'news:id,slug,status'])
-                        ->limit(6)
-                        ->get()
-                        ->map(fn ($visit) => $visit->toFrontend())
-                        ->values()
-                    : [],
+                'upcomingVisits' => [],
             ],
             'otherDepartments' => $others->map(fn ($d) => [
                 'name' => $d->name,

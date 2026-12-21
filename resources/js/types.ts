@@ -83,6 +83,9 @@ export interface Consultant {
     name: string;
     title: string;
     focus: string | null;
+    specialty?: string | null;
+    nextVisitDate?: string | null;
+    nextVisitLabel?: string | null;
 }
 
 export interface SpecialistVisitItem {
