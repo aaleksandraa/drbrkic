@@ -31,7 +31,7 @@ class LlmsTxt
             '- Telefon: '.self::setting('phone_secondary', '053 223 751'),
             '- Email: '.self::setting('email', 'info@drbrkic.ba'),
             '- Adresa: '.self::address(),
-            '- Radno vrijeme: '.self::setting('hours_weekdays', 'Pon – Pet: 07:00 – 20:00'),
+            '- Radno vrijeme: '.self::setting('hours_weekdays', 'Pon – Pet: 08:00 – 16:00'),
             '- Radno vrijeme: '.self::setting('hours_saturday', 'Sub: 08:00 – 14:00'),
             '- [Kontakt i mapa]('.Seo::absolute('/kontakt').')',
             '- [Politika privatnosti]('.Seo::absolute('/politika-privatnosti').')',

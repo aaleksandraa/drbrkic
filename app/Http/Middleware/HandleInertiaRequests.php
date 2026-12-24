@@ -33,7 +33,7 @@ class HandleInertiaRequests extends Middleware
                 'email' => SiteSetting::val('email', 'info@drbrkic.ba'),
                 'address' => SiteSetting::val('address', 'Bukovica Mala bb'),
                 'city' => SiteSetting::val('city', '74000 Doboj'),
-                'hoursWeekdays' => SiteSetting::val('hours_weekdays', 'Pon – Pet: 07:00 – 20:00'),
+                'hoursWeekdays' => SiteSetting::val('hours_weekdays', 'Pon – Pet: 08:00 – 16:00'),
                 'hoursSaturday' => SiteSetting::val('hours_saturday', 'Sub: 08:00 – 14:00'),
                 'facebook' => SiteSetting::val('facebook', 'https://www.facebook.com/p/Zdravstvena-ustanova-DR-BRKI%C4%86-Doboj-100086745097635/'),
                 'instagram' => SiteSetting::val('instagram', 'https://www.instagram.com/drbrkic/'),

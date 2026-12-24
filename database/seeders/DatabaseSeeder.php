@@ -61,7 +61,7 @@ class DatabaseSeeder extends Seeder
             'address' => 'Bukovica Mala bb',
             'city' => '74000 Doboj',
             'country' => 'Bosna i Hercegovina',
-            'hours_weekdays' => 'Pon – Pet: 07:00 – 20:00',
+            'hours_weekdays' => 'Pon – Pet: 08:00 – 16:00',
             'hours_saturday' => 'Sub: 08:00 – 14:00',
             'facebook' => 'https://www.facebook.com/p/Zdravstvena-ustanova-DR-BRKI%C4%86-Doboj-100086745097635/',
             'instagram' => 'https://www.instagram.com/drbrkic/',
@@ -347,7 +347,7 @@ class DatabaseSeeder extends Seeder
                 'benefits' => ['Detaljna procjena bolova i pokretljivosti', 'Individualni plan terapije', 'Analiza prethodne medicinske dokumentacije', 'Jasne preporuke za rehabilitaciju'],
                 'preparation' => ['Ponesite prethodne nalaze i snimke ako ih imate.', 'Pripremite informacije o trajanju bola i dosadašnjoj terapiji.'],
                 'process' => ['Razgovor o tegobama', 'Klinički pregled lokomotornog sistema', 'Pregled dokumentacije', 'Plan terapije i preporuke'],
-                'duration' => '20–30 minuta', 'price' => '60,00 KM',
+                'duration' => '20–30 minuta', 'price' => '50,00 KM',
                 'sort_order' => 6, 'show_on_home' => 1,
             ],
             [

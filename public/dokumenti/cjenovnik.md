@@ -105,7 +105,7 @@
 | Pregled kardiologa | 70 KM |
 | Pregled interniste/kardiologa | 70 KM |
 | Pregled hirurga | 60 KM |
-| Pregled fizijatra | 60 KM |
+| Pregled fizijatra | 50 KM |
 | Pregled onkologa | 80 KM |
 | Pregled neurologa | 60 KM |
 | Pregled anesteziologa | 60 KM |
