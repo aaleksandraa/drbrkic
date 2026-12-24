@@ -20,6 +20,8 @@ class SpecialistVisitsDecember2026Seeder extends Seeder
             ['Dr Sanja Stankić', 'Fizijatar', '2026-12-17', '14:30', null, $fizijatrija],
             ['Dr Sanja Stankić', 'Fizijatar', '2026-12-21', '08:30', null, $fizijatrija],
             ['Dr Sanja Stankić', 'Fizijatar', '2026-12-24', '08:30', null, $fizijatrija],
+            ['Dr Pero Nakić', 'Hirurg', '2026-12-24', '15:00'],
+            ['Dr Sanja Stankić', 'Fizijatar', '2026-12-28', '14:30', null, $fizijatrija],
             ['Dr Stanković', 'Gastroenterolog', '2026-12-17', '15:00'],
             ['Dr Perica Milaković', 'Neurohirurg', '2026-12-17', '15:00'],
             ['Dr Gostić', 'Vaskularni hirurg', '2026-12-18', '09:00'],
